@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTCIS System</title>
+<meta name="version" content="2.0 - Academic Management Upgrade">
+<style>
+:root{--p:#5b2a86;--p2:#7b45ab;--g:#f2b705;--bg:#f6f4fa;--card:#fff;--tx:#231b2e;--mu:#6d6479;--bd:#e5dfee;--soft:#f1ebf8;--ok:#177a4c;--er:#c0303b;--side:#2d1248}
+[data-theme=dark]{--p:#b98ae6;--p2:#9b68cc;--bg:#130d1b;--card:#1e1629;--tx:#eee8f5;--mu:#a69bb5;--bd:#34284a;--soft:#2a1f3b;--ok:#55cf94;--er:#ff7d86;--side:#1a0b2b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;max-width:100%}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.btn{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--p2)}
+.btn.pri{background:#5b2a86;border-color:#5b2a86;color:#fff;font-weight:600}
+.btn.gold{background:var(--g);border-color:var(--g);color:#2d1248;font-weight:600}
+.btn.dan{color:var(--er)}
+.btn.sm{padding:3px 8px;font-size:12px}
+.app{display:flex;min-height:100vh}
+aside{width:236px;background:var(--side);color:#ded2ec;position:sticky;top:0;height:100vh;overflow-y:auto;flex:none;transition:width .2s,transform .2s;z-index:30}
+.brand{display:flex;gap:10px;align-items:center;padding:14px;color:#fff;font-weight:700;font-size:16px}
+.brand small{display:block;font-weight:400;font-size:10px;color:#f2cf6a}
+.nav a{display:flex;gap:12px;padding:10px 18px;color:inherit;text-decoration:none;border-left:3px solid transparent;white-space:nowrap}
+.nav a:hover{background:#ffffff12}
+.nav a.on{background:#ffffff1c;border-color:var(--g);color:#fff;font-weight:600}
+.nav i{font-style:normal;width:20px;text-align:center;flex:none}
+.mini aside{width:60px}.mini aside .nav span,.mini aside .brand div{display:none}
+main{flex:1;min-width:0}
+header{display:flex;gap:8px;align-items:center;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.search{flex:1;min-width:130px;position:relative;max-width:430px}
+.search input{width:100%}
+.drop{position:absolute;top:110%;left:0;right:0;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 12px 30px #0003;max-height:360px;overflow:auto;z-index:40}
+.drop a{display:block;padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--bd)}
+.drop a:hover{background:var(--soft)}
+.sp{flex:1}
+.badge{background:var(--g);color:#2d1248;border-radius:9px;padding:0 6px;font-size:11px;font-weight:700}
+.page{padding:20px;max-width:1400px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:21px;margin-bottom:2px}h2{font-size:15px;margin-bottom:10px}
+.mu{color:var(--mu)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;min-width:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.grid .card{margin:0}
+.grid{margin-bottom:14px}
+.stat{border-top:3px solid var(--g)}
+.stat b{font-size:28px;color:var(--p);display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:12px;white-space:nowrap}
+.tt{table-layout:fixed;min-width:820px}.tt td{border:1px solid var(--bd);height:62px;font-size:12px}.tt td b{display:block;color:var(--p)}
+.tt td.add{cursor:pointer}.tt td.add:hover{background:var(--soft)}
+.tag{display:inline-block;padding:1px 8px;border-radius:9px;background:var(--soft);font-size:12px;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.er{color:var(--er)}
+.score{width:62px}
+.pager{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:10px}
+.modal{position:fixed;inset:0;background:#10061cb0;display:flex;align-items:center;justify-content:center;padding:14px;z-index:60}
+.box{background:var(--card);border-radius:14px;padding:20px;width:560px;max-width:100%;max-height:92vh;overflow:auto;animation:in .2s}
+.f{display:block;margin-bottom:10px}.f>span{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%}
+.checks{display:flex;flex-wrap:wrap;gap:10px}.checks label{display:flex;gap:4px}.f .checks input{width:auto}
+.toasts{position:fixed;right:14px;bottom:14px;z-index:80;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--card);border-left:4px solid var(--ok);box-shadow:0 8px 24px #0004;border-radius:8px;padding:10px 14px;max-width:340px;animation:in .2s}
+.toast.er{border-color:var(--er)}
+.spin{width:34px;height:34px;border:4px solid var(--bd);border-top-color:var(--g);border-radius:50%;animation:sp .7s linear infinite;margin:60px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:linear-gradient(140deg,#2d1248,#5b2a86 60%,#7b45ab);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8vw}
+.hero h1{font-size:38px;margin:16px 0 6px}.hero p{color:#f7d774;font-size:17px}
+.form{display:flex;align-items:center;justify-content:center;padding:24px}
+.form form{width:360px;max-width:100%}
+.demo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.scrim{display:none}
+.hbar{display:grid;grid-template-columns:110px 1fr 56px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.hbar div{background:var(--soft);border-radius:6px;height:12px}.hbar div i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--p2),var(--g))}
+#printhead{display:none}
+@media(max-width:820px){
+ aside{position:fixed;transform:translateX(-100%);width:236px!important}
+ .mini aside .nav span,.mini aside .brand div{display:block}
+ .open aside{transform:none}.open .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:25}
+ .page{padding:12px}header{padding:8px}
+ .login{grid-template-columns:1fr}.hero{padding:28px 24px}.hero h1{font-size:26px}
+ .grid.two{grid-template-columns:1fr}
+ .hide-s{display:none}
+}
+@media print{
+ aside,header,.bar,.pager,.toasts,.noprint,.scrim{display:none!important}
+ body{background:#fff;color:#000;font-size:12px}
+ :root,[data-theme=dark]{--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#999;--soft:#eee;--p:#5b2a86}
+ .page{padding:0;animation:none}.card{border:0;padding:0}.tt{min-width:0}.tw{overflow:visible}
+ #printhead{display:block;margin-bottom:10px;border-bottom:2px solid #5b2a86}
+ input,select{border:0;padding:0;appearance:none}
+ @page{size:A4 landscape;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="modal"></div><div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+"use strict";
+/* ========== TIỆN ÍCH ========== */
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const vd=s=>s?s.split("-").reverse().join("/"):"";
+const today=()=>iso(new Date());
+const r1=n=>n==null?"":(Math.round(n*10+1e-8)/10).toFixed(1);
+const KEY="ntcis-v1";
+const mem={};
+const ls={get:k=>{try{return localStorage.getItem(k)??mem[k]??null}catch{return mem[k]??null}},
+ set:(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v);return true}catch{return false}},
+ del:k=>{delete mem[k];try{localStorage.removeItem(k)}catch{}}};
+function toast(m,err){const d=document.createElement("div");d.className="toast"+(err?" er":"");d.textContent=m;$("#toasts").append(d);setTimeout(()=>d.remove(),err?5000:2800)}
+
+/* ========== BẢO MẬT (phía trình duyệt - chỉ dùng cho demo) ========== */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hashPw(pw,salt){
+ if(!window.crypto?.subtle) throw Error("Trình duyệt không hỗ trợ mã hóa. Hãy mở bằng Chrome, Edge hoặc Firefox mới.");
+ const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+ return hex(await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:120000,hash:"SHA-256"},k,256));
+}
+const DEMO_PW="Ntcis@2026";
+const ROLES={admin:"Super Admin",bgh:"Ban giám hiệu",gv:"Giáo viên",gvcn:"GV chủ nhiệm",hs:"Học sinh",ph:"Phụ huynh"};
+
+/* ========== DỮ LIỆU MẪU ========== */
+const SUBJECTS=["Toán","Ngữ văn","Tiếng Anh","Vật lí","Hóa học","Sinh học","Lịch sử","Tin học"];
+async function seed(){
+ let n=7; const rnd=()=>(n=(n*16807)%2147483647)/2147483647, pick=a=>a[Math.floor(rnd()*a.length)];
+ const Y="2026-2027",S="HK1";
+ const db={v:1,years:["2025-2026",Y],config:{wTx:1,wGk:2,wCk:3,excellent:8,good:6.5,pass:5,fail:3.5,minCount:6},
+  users:[],teachers:[],classes:[],students:[],assignments:[],timetable:[],journal:[],grades:[],curriculum:[],attendance:[],notices:[],exams:[],results:[],tasks:[],log:[],history:[]};
+ const tn=["Nguyễn Minh Đức","Trần Thị Lan","Lê Hoàng Anh","Phạm Quốc Huy","Vũ Thị Hạnh","Đặng Văn Nam","Bùi Thu Trang","Hoàng Gia Bảo"];
+ db.teachers=tn.map((name,i)=>({id:"t"+i,code:"GV"+String(i+1).padStart(3,"0"),name,dept:SUBJECTS[i],position:i==0?"Tổ trưởng":"Giáo viên",phone:"09010000"+(10+i)}));
+ db.classes=["10A1","10A2","11A1","11A2","12A1","12A2"].map((name,i)=>({id:"c"+i,name,grade:+name.slice(0,2),room:"P."+(101+i),homeroom:"t"+i,note:""}));
+ const ho=["Nguyễn","Trần","Lê","Phạm","Hoàng","Vũ","Đặng","Bùi"],dem=["Minh","Gia","Ngọc","Thanh","Quang","Khánh","Phương","Đức"],ten=["An","Bình","Chi","Dũng","Giang","Hà","Khoa","Linh","Mai","Nam","Phúc","Quỳnh","Sơn","Thảo","Vy","Yến"];
+ db.classes.forEach((c,ci)=>{for(let k=0;k<12;k++){const i=ci*12+k;
+  db.students.push({id:"s"+i,code:"HS26"+String(i+1).padStart(4,"0"),name:`${pick(ho)} ${pick(dem)} ${ten[(k+ci*3)%16]}`,dob:`${2026-c.grade-5}-${String(1+Math.floor(rnd()*12)).padStart(2,"0")}-${String(1+Math.floor(rnd()*28)).padStart(2,"0")}`,classId:c.id,parent:`${pick(ho)} Văn ${pick(ten)}`,parentPhone:"0900"+String(100000+i*37),conduct:pick(["Tốt","Tốt","Tốt","Khá","Khá","Đạt"]),status:"Đang học",transfers:""})}});
+ db.classes.forEach(c=>SUBJECTS.forEach((s,i)=>db.assignments.push({id:uid(),teacherId:"t"+i,classId:c.id,subject:s})));
+ // TKB: 6 lớp nhận 6 môn khác nhau ở cùng một tiết => không trùng giáo viên
+ for(let d=2;d<=7;d++)for(let p=1;p<=(d==7?3:5);p++)db.classes.forEach((c,ci)=>{const si=((d-2)*5+p-1+ci)%8;
+  db.timetable.push({id:uid(),year:Y,sem:S,classId:c.id,day:d,period:p,subject:SUBJECTS[si],teacherId:"t"+si,room:c.room})});
+ db.students.forEach(st=>{const base=5.2+rnd()*3.8;SUBJECTS.forEach(sub=>{const sc=()=>Math.min(10,Math.max(2,Math.round((base+rnd()*3-1.5)*2)/2));
+  db.grades.push({id:`g-${st.id}-${sub}`,year:Y,sem:S,studentId:st.id,subject:sub,tx1:sc(),tx2:sc(),tx3:sc(),gk:sc(),ck:sc()})})});
+ const back=k=>{const d=new Date();d.setDate(d.getDate()-k);return d}, ahead=k=>iso(back(-k));
+ let dates=[];for(let k=0;dates.length<8;k++){const d=back(k);if(d.getDay())dates.push(iso(d))}
+ dates.forEach((date,di)=>db.classes.forEach((c,ci)=>{
+  db.attendance.push({id:`m-${date}-${c.id}`,year:Y,sem:S,date,classId:c.id,marks:Object.fromEntries(db.students.filter(s=>s.classId==c.id&&rnd()<.08).map(s=>[s.id,pick(["P","KP","M"])]))});
+  if(di<4){const si=(di+ci)%8;db.journal.push({id:uid(),year:Y,sem:S,date,period:1+di%5,classId:c.id,subject:SUBJECTS[si],teacherId:"t"+si,content:`Bài ${di+3}: ôn tập và luyện tập`,comment:"Lớp học tích cực",absent:0,discipline:"Trật tự",rules:"Thực hiện tốt",rating:pick(["Tốt","Tốt","Khá"]),status:di>1?"Đã xác nhận":"Chờ xác nhận",confirmedBy:di>1?"Ban giám hiệu":""})}}));
+ db.classes.forEach((c,ci)=>SUBJECTS.forEach((sub,i)=>{for(let w=14;w<=17;w++){const planned=2;
+  db.curriculum.push({id:uid(),year:Y,sem:S,classId:c.id,subject:sub,week:w,ppct:(w-14)*2+27,lesson:`${sub}: Chủ đề tuần ${w}`,planned,done:w<16?((i+ci)%7==0?1:2):w==16?1:0,teacherId:"t"+i})}}));
+ db.notices=[["Họp hội đồng sư phạm","Toàn thể giáo viên họp lúc 15h30 thứ Sáu tại phòng hội đồng.",["gv","gvcn"],"Ban giám hiệu"],
+  ["Lịch kiểm tra cuối kỳ I","Học sinh xem lịch trong mục Kiểm tra và chuẩn bị đầy đủ.",["hs","ph","gv","gvcn"],"Lịch kiểm tra"],
+  ["Lịch nghỉ Tết Dương lịch","Toàn trường nghỉ ngày 01/01.",["hs","ph","gv","gvcn"],"Lịch nghỉ học"],
+  ["Họp phụ huynh sơ kết học kỳ I","Kính mời phụ huynh tham dự, giáo viên chủ nhiệm sẽ gửi giờ cụ thể.",["ph","gvcn"],"Ban giám hiệu"]]
+  .map((x,i)=>({id:"n"+i,title:x[0],body:x[1],audience:x[2],type:x[3],classId:"",date:iso(back(i)),author:"Ban giám hiệu",readBy:[]}));
+ ["Toán","Ngữ văn","Tiếng Anh"].forEach((sub,i)=>[10,11,12].forEach(g=>db.exams.push({id:`e${g}-${i}`,year:Y,sem:S,name:`Cuối kỳ I ${sub} ${g}`,type:"Thi học kỳ",date:ahead(5+i),time:"07:30",subject:sub,grade:g,room:"P."+(201+g-10),paper:"Đề số 01 - chờ duyệt"})));
+ db.tasks=[{id:uid(),date:ahead(0),title:"Giao ban đầu ngày",place:"Phòng hội đồng",who:"BGH, tổ trưởng"},{id:uid(),date:ahead(2),title:"Kiểm tra sổ đầu bài",place:"Văn phòng",who:"Phó hiệu trưởng"},{id:uid(),date:ahead(8),title:"Sơ kết học kỳ I",place:"Hội trường",who:"Toàn trường"}];
+ for(const [u,role,name,link] of [["admin","admin","Quản trị hệ thống",{}],["bgh","bgh","Ban giám hiệu",{}],["giaovien","gv","Bùi Thu Trang",{teacherId:"t6"}],["gvcn","gvcn","Nguyễn Minh Đức",{teacherId:"t0"}],["hocsinh","hs",db.students[0].name,{studentId:"s0"}],["phuhuynh","ph",db.students[0].parent,{studentId:"s0"}]]){
+  const salt=uid();db.users.push({id:"u-"+u,username:u,name,role,salt,hash:await hashPw(DEMO_PW,salt),active:true,teacherId:"",studentId:"",...link})}
+ return db;
+}
+
+/* ========== TRẠNG THÁI, LƯU TRỮ, PHÂN QUYỀN ========== */
+let db,me=null,view="dashboard",F={year:"2026-2027",sem:"HK1",grade:"",classId:"",q:""},page=1,sel={};
+function save(){if(!ls.set(KEY,JSON.stringify(db)))toast("Không ghi được vào bộ nhớ trình duyệt. Hãy sao lưu trong Cấu hình.",true)}
+function log(action){db.log.unshift({id:uid(),at:new Date().toLocaleString("vi-VN"),user:me?me.username:"khách",action});db.log.length=Math.min(db.log.length,500);save()}
+const is=(...r)=>r.includes(me.role);
+const staff=()=>is("admin","bgh");
+const teacher=()=>is("gv","gvcn");
+const byId=(t,id)=>db[t].find(x=>x.id===id);
+const cname=id=>byId("classes",id)?.name||"";
+const tname=id=>byId("teachers",id)?.name||"";
+const sname=id=>byId("students",id)?.name||"";
+const homeroomOf=cid=>me.role==="gvcn"&&byId("classes",cid)?.homeroom===me.teacherId;
+function myClassIds(){
+ if(staff())return db.classes.map(c=>c.id);
+ if(teacher())return db.classes.filter(c=>teaches(c.id)||homeroomOf(c.id)).map(c=>c.id);
+ const s=byId("students",me.studentId);return s?[s.classId]:[];
+}
+const myClasses=()=>db.classes.filter(c=>myClassIds().includes(c.id));
+const myStudents=()=>is("hs","ph")?db.students.filter(s=>s.id===me.studentId):db.students.filter(s=>myClassIds().includes(s.classId));
+/* Một hàm kiểm tra quyền ghi duy nhất, được gọi lại ở bước lưu và xóa (vai trò "backend" của demo) */
+function can(ent,row){
+ if(ent==="grades"){if(isBGH())return true;if(!row||!teacher())return false;const c=byId("students",row.studentId)?.classId;return teaches(c,row.subject)&&!bookOf(c,row.subject).locked}
+ if(is("admin"))return true;
+ if(is("bgh")&&["timetable","notices","exams","tasks","assignments"].includes(ent))return true;
+ if(is("bgh")&&ent==="teachers")return true;
+ const mine=row&&teacher()&&row.teacherId===me.teacherId;
+ switch(ent){
+  case"journal":return row?!!mine&&teaches(row.classId,row.subject)&&row.status!=="Đã xác nhận":teacher();
+  case"attendance":return !!row&&teacher()&&myClassIds().includes(row.classId);
+  case"curriculum":return !!mine;
+  case"results":{const e=row&&byId("exams",row.examId),s=row&&byId("students",row.studentId);return !!(e&&s&&teacher()&&teaches(s.classId,e.subject))}
+  default:return false;
+ }
+}
+const inTerm=r=>r.year===F.year&&r.sem===F.sem;
+const inClass=cid=>(!F.classId||cid===F.classId)&&(!F.grade||byId("classes",cid)?.grade==F.grade);
+
+/* ========== TÍNH ĐIỂM, HỌC LỰC ========== */
+function avg(g){if(!g)return null;const c=db.config,tx=[g.tx1,g.tx2,g.tx3].filter(x=>x!==""&&x!=null).map(Number);
+ if(!tx.length||g.gk===""||g.gk==null||g.ck===""||g.ck==null)return null;
+ return Math.round((tx.reduce((a,b)=>a+b,0)*c.wTx+ +g.gk*c.wGk+ +g.ck*c.wCk)/(tx.length*c.wTx+c.wGk+c.wCk)*10+1e-8)/10}
+const gradeOf=(sid,sub)=>db.grades.find(g=>g.studentId===sid&&g.subject===sub&&inTerm(g));
+function rank(sid){const c=db.config,a=SUBJECTS.map(s=>avg(gradeOf(sid,s)));if(a.some(x=>x==null))return"Chưa đủ điểm";
+ const n=t=>a.filter(x=>x>=t).length;
+ if(a.every(x=>x>=c.good)&&n(c.excellent)>=c.minCount)return"Tốt";
+ if(a.every(x=>x>=c.pass)&&n(c.good)>=c.minCount)return"Khá";
+ if(a.filter(x=>x<c.pass).length<=1&&n(c.pass)>=c.minCount&&a.every(x=>x>=c.fail))return"Đạt";
+ return"Chưa đạt"}
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function attStats(sid,from="",to="9999"){let total=0,P=0,KP=0,M=0;const cid=byId("students",sid)?.classId;
+ db.attendance.filter(a=>inTerm(a)&&a.classId===cid&&a.date>=from&&a.date<=to).forEach(a=>{total++;const m=a.marks[sid];if(m==="P")P++;if(m==="KP")KP++;if(m==="M")M++});
+ return{total,P,KP,M,rate:total?(total-P-KP)/total*100:null}}
+
+/* ========== XUẤT FILE ========== */
+function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+/* Tạo .xlsx thật (ZIP không nén), không cần thư viện */
+function xlsx(name,rows){
+ const x=s=>esc(String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,""));
+ const sheet=`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="20" width="18" customWidth="1"/></cols><sheetData>${rows.map(r=>`<row>${r.map(v=>typeof v==="number"?`<c><v>${v}</v></c>`:`<c t="inlineStr"><is><t>${x(v??"")}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`;
+ const P="http://schemas.openxmlformats.org/",H='<?xml version="1.0" encoding="UTF-8"?>';
+ const files={"[Content_Types].xml":`${H}<Types xmlns="${P}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`,
+  "_rels/.rels":`${H}<Relationships xmlns="${P}package/2006/relationships"><Relationship Id="rId1" Type="${P}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+  "xl/workbook.xml":`${H}<workbook xmlns="${P}spreadsheetml/2006/main" xmlns:r="${P}officeDocument/2006/relationships"><sheets><sheet name="NTCIS" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+  "xl/_rels/workbook.xml.rels":`${H}<Relationships xmlns="${P}package/2006/relationships"><Relationship Id="rId1" Type="${P}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
+  "xl/worksheets/sheet1.xml":sheet};
+ const enc=new TextEncoder(),crc=b=>{let c=~0;for(const v of b){c^=v;for(let k=0;k<8;k++)c=(c>>>1)^(0xEDB88320&-(c&1))}return~c>>>0};
+ const le=(...p)=>{const o=[];p.forEach(([v,n])=>{for(let i=0;i<n;i++)o.push(v>>>8*i&255)});return new Uint8Array(o)};
+ const parts=[],cen=[];let off=0;
+ for(const[fn,txt]of Object.entries(files)){const nb=enc.encode(fn),d=enc.encode(txt),c=crc(d);
+  const h=le([0x04034b50,4],[20,2],[0x800,2],[0,2],[0,2],[33,2],[c,4],[d.length,4],[d.length,4],[nb.length,2],[0,2]);
+  cen.push(le([0x02014b50,4],[20,2],[20,2],[0x800,2],[0,2],[0,2],[33,2],[c,4],[d.length,4],[d.length,4],[nb.length,2],[0,2],[0,2],[0,2],[0,2],[0,4],[off,4]),nb);
+  parts.push(h,nb,d);off+=h.length+nb.length+d.length}
+ const size=cen.reduce((a,b)=>a+b.length,0),n=Object.keys(files).length;
+ download(name+".xlsx",new Blob([...parts,...cen,le([0x06054b50,4],[0,2],[0,2],[n,2],[n,2],[size,4],[off,4],[0,2])],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+ log("Xuất Excel: "+name);
+}
+let exportData=null; // {name, rows} của màn hình đang xem
+
+/* ========== BIỂU MẪU, HỘP THOẠI ========== */
+function closeModal(){$("#modal").innerHTML=""}
+function modal(html){$("#modal").innerHTML=`<div class="modal"><div class="box" role="dialog" aria-modal="true">${html}</div></div>`;$("#modal input,#modal select,#modal textarea,#modal button")?.focus()}
+function confirmBox(msg,yes,label="Xóa"){modal(`<h2>Xác nhận</h2><p>${esc(msg)}</p><div class="bar"><span class="sp"></span><button class="btn" data-act="close">Hủy</button><button class="btn pri" id="yes">${esc(label)}</button></div>`);$("#yes").onclick=()=>{closeModal();yes()}}
+/* field: [key, label, type, options, optional] */
+function formBox(title,fields,val,onOk){
+ const opt=(o,v)=>o.map(x=>{const[k,l]=Array.isArray(x)?x:[x,x];return`<option value="${esc(k)}" ${String(k)===String(v)?"selected":""}>${esc(l)}</option>`}).join("");
+ modal(`<h2>${esc(title)}</h2><form id="mf">${fields.map(([k,l,t="text",o,optn])=>{const v=val[k]??"",req=optn?"":"required";
+  if(t==="checks")return`<div class="f"><span>${l}</span><div class="checks">${o.map(([a,b])=>`<label><input type="checkbox" name="${k}" value="${a}" ${(v||[]).includes(a)?"checked":""}>${esc(b)}</label>`).join("")}</div></div>`;
+  return`<label class="f"><span>${l}</span>${t==="select"?`<select name="${k}" ${req}>${opt(o,v)}</select>`:t==="area"?`<textarea name="${k}" maxlength="1000" ${req}>${esc(v)}</textarea>`:`<input name="${k}" type="${t}" value="${esc(v)}" ${t==="number"?'min="0" step="1"':'maxlength="200"'} ${req}>`}</label>`}).join("")}
+  <div class="bar"><span class="sp"></span><button type="button" class="btn" data-act="close">Hủy</button><button class="btn pri">Lưu</button></div></form>`);
+ $("#mf").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),out={};
+  for(const[k,l,t,,optn]of fields){out[k]=t==="checks"?fd.getAll(k):String(fd.get(k)??"").trim();
+   if(!optn&&(!out[k]||!out[k].length))return toast("Vui lòng nhập: "+l,true);if(t==="number")out[k]=+out[k]}
+  try{if(onOk(out)!==false){closeModal();render()}}catch(err){toast(err.message,true)}};
+}
+const classOpts=()=>myClasses().map(c=>[c.id,c.name]);
+
+
+/* ========== THỰC THỂ CRUD DÙNG CHUNG ========== */
+const E={
+ students:{title:"Hồ sơ học sinh",fields:()=>[["code","Mã học sinh"],["name","Họ và tên"],["dob","Ngày sinh","date"],["classId","Lớp","select",classOpts()],["parent","Phụ huynh"],["parentPhone","SĐT phụ huynh","tel"],["conduct","Rèn luyện","select",["Tốt","Khá","Đạt","Chưa đạt"]],["status","Tình trạng","select",["Đang học","Bảo lưu","Chuyển trường","Thôi học"]]],
+  check(v,id){if(db.students.some(s=>s.code===v.code&&s.id!==id))throw Error("Mã học sinh đã tồn tại");if(v.dob>=today())throw Error("Ngày sinh không hợp lệ");if(!/^0\d{9}$/.test(v.parentPhone))throw Error("Số điện thoại gồm 10 chữ số, bắt đầu bằng 0")},
+  before(v,old){if(old&&old.classId!==v.classId)v.transfers=[old.transfers,`${vd(today())}: ${cname(old.classId)} → ${cname(v.classId)}`].filter(Boolean).join("; ")}},
+ teachers:{title:"Giáo viên",fields:()=>[["code","Mã giáo viên"],["name","Họ và tên"],["dept","Bộ môn","select",SUBJECTS],["position","Chức vụ"],["phone","Điện thoại","tel"]],
+  check(v,id){if(db.teachers.some(t=>t.code===v.code&&t.id!==id))throw Error("Mã giáo viên đã tồn tại")},
+  used:id=>db.classes.some(c=>c.homeroom===id)||db.assignments.some(a=>a.teacherId===id)||db.timetable.some(a=>a.teacherId===id)||db.journal.some(a=>a.teacherId===id)||db.users.some(u=>u.teacherId===id)},
+ classes:{title:"Lớp học",fields:()=>[["name","Tên lớp"],["grade","Khối","select",[10,11,12]],["room","Phòng học"],["homeroom","Giáo viên chủ nhiệm","select",tOpts()],["note","Hồ sơ / ghi chú lớp","area",null,1]],
+  check(v,id){if(db.classes.some(c=>c.name===v.name&&c.id!==id))throw Error("Tên lớp đã tồn tại")},before(v){v.grade=+v.grade},
+  used:id=>db.students.some(s=>s.classId===id)||db.timetable.some(a=>a.classId===id)},
+ assignments:{title:"Phân công giảng dạy",fields:()=>[["teacherId","Giáo viên","select",tOpts()],["classId","Lớp","select",classOpts()],["subject","Môn","select",SUBJECTS]],
+  check(v,id){if(db.assignments.some(a=>a.classId===v.classId&&a.subject===v.subject&&a.id!==id))throw Error("Môn này của lớp đã được phân công")}},
+ timetable:{title:"Tiết học",term:1,fields:()=>[["classId","Lớp","select",classOpts()],["day","Thứ","select",[2,3,4,5,6,7].map(d=>[d,"Thứ "+d])],["period","Tiết","select",[1,2,3,4,5,6,7,8,9,10]],["subject","Môn","select",SUBJECTS],["teacherId","Giáo viên","select",tOpts()],["room","Phòng"]],
+  before(v){v.day=+v.day;v.period=+v.period},
+  check(v,id){for(const t of db.timetable)if(t.id!==id&&inTerm(t)&&t.day==v.day&&t.period==v.period){if(t.classId===v.classId)throw Error("Lớp đã có tiết ở ô này");if(t.teacherId===v.teacherId)throw Error("Trùng lịch giáo viên với lớp "+cname(t.classId));if(t.room===v.room)throw Error("Trùng phòng với lớp "+cname(t.classId))}}},
+ journal:{title:"Tiết dạy",term:1,fields:()=>[["date","Ngày dạy","date"],["period","Tiết","select",[1,2,3,4,5,6,7,8,9,10]],["classId","Lớp","select",is("admin")?classOpts():classOpts().filter(c=>teaches(c[0]))],["subject","Môn","select",is("admin")?SUBJECTS:[...new Set(db.assignments.filter(a=>inTerm(a)&&a.teacherId===me.teacherId).map(a=>a.subject))]],...(is("admin")?[["teacherId","Giáo viên","select",tOpts()]]:[]),["content","Nội dung bài học","area"],["comment","Nhận xét của giáo viên","area",null,1],["absent","Số học sinh nghỉ","number"],["discipline","Tình hình học tập, kỷ luật"],["rules","Thực hiện nội quy","select",["Thực hiện tốt","Cần nhắc nhở","Có vi phạm"]],["rating","Xếp loại tiết","select",["Tốt","Khá","Trung bình","Yếu"]]],
+  before(v,old){v.period=+v.period;if(!old){v.status="Chờ xác nhận";v.confirmedBy="";if(!is("admin"))v.teacherId=me.teacherId}},
+  check(v,id){if(v.date>today())throw Error("Không ghi sổ cho ngày trong tương lai");const[y1,y2]=F.year.split("-");if(v.date<y1+"-08-01"||v.date>y2+"-07-31")throw Error("Ngày dạy không thuộc năm học đang chọn");if(db.journal.some(j=>j.id!==id&&j.date===v.date&&j.period==v.period&&j.classId===v.classId))throw Error("Tiết này của lớp đã được ghi")}},
+ curriculum:{title:"Phân phối chương trình",term:1,fields:()=>[["classId","Lớp","select",classOpts()],["subject","Môn","select",SUBJECTS],["week","Tuần","number"],["ppct","Tiết PPCT","number"],["lesson","Tên bài học"],["planned","Số tiết quy định","number"],["done","Số tiết đã thực hiện","number"],["teacherId","Giáo viên","select",tOpts()]],
+  check(v){if(v.planned<1)throw Error("Số tiết quy định phải từ 1")}},
+ notices:{title:"Thông báo",fields:()=>[["title","Tiêu đề"],["body","Nội dung","area"],["type","Loại","select",["Ban giám hiệu","Giáo viên chủ nhiệm","Lịch kiểm tra","Lịch nghỉ học"]],["audience","Gửi đến","checks",[["gv","Giáo viên"],["gvcn","GV chủ nhiệm"],["hs","Học sinh"],["ph","Phụ huynh"]]],["classId","Phạm vi","select",is("gvcn")?classOpts().filter(c=>homeroomOf(c[0])):[["","Toàn trường"],...classOpts()],is("gvcn")?0:1]],
+  before(v,old){if(!old)Object.assign(v,{date:today(),author:me.name,authorId:me.id,readBy:[]})}},
+ exams:{title:"Kỳ kiểm tra",term:1,fields:()=>[["name","Tên kỳ kiểm tra"],["type","Loại","select",["Kiểm tra định kỳ","Thi học kỳ"]],["date","Ngày","date"],["time","Giờ","time"],["subject","Môn","select",SUBJECTS],["grade","Khối","select",[10,11,12]],["classId","Lớp (bỏ trống = cả khối)","select",[["","Cả khối"],...classOpts()],1],["period","Tiết","text",null,1],["room","Phòng thi"],["note","Ghi chú","text",null,1],["paper","Đề kiểm tra (mã đề, trạng thái)","area",null,1]],before(v){v.grade=+v.grade},check(v){if(v.classId&&byId("classes",v.classId).grade!==v.grade)throw Error("Lớp không thuộc khối đã chọn")}},
+ tasks:{title:"Lịch công tác",fields:()=>[["date","Ngày","date"],["title","Công việc"],["place","Địa điểm"],["who","Thành phần"]]}
+};
+function editRow(ent,id,preset={}){
+ const d=E[ent],old=id?byId(ent,id):null;
+ if(!can(ent,old))return toast("Bạn không có quyền thực hiện thao tác này",true);
+ formBox((old?"Sửa: ":"Thêm: ")+d.title,d.fields(),old||preset,v=>{
+  d.before?.(v,old);const row={...old,...v,id:id||uid(),...(d.term&&!old?{year:F.year,sem:F.sem}:{})};
+  if(!can(ent,row))throw Error("Dữ liệu nằm ngoài phạm vi được phân công");
+  d.check?.(row,row.id);
+  if(old){db.history.unshift({at:new Date().toLocaleString("vi-VN"),user:me.username,ent,id,before:old,after:row});db[ent][db[ent].indexOf(old)]=row}else db[ent].push(row);
+  log(`${old?"Sửa":"Thêm"} ${d.title.toLowerCase()}: ${row.name||row.title||row.content||row.lesson||row.subject||""}`);toast(old?"Đã cập nhật":"Đã thêm mới");
+ });
+}
+function delRow(ent,id){
+ if(ent==="teachers"&&!isPrincipal())return toast("Chỉ Hiệu trưởng được xóa giáo viên",true);
+ const row=byId(ent,id);if(!row||!can(ent,row))return toast("Bạn không có quyền xóa",true);
+ if(E[ent].used?.(id))return toast("Không thể xóa: còn dữ liệu liên quan (lớp, phân công, học sinh hoặc TKB)",true);
+ confirmBox("Xóa mục này? Thao tác sẽ được ghi vào nhật ký.",()=>{db[ent]=db[ent].filter(x=>x.id!==id);
+  if(ent==="students"){db.grades=db.grades.filter(g=>g.studentId!==id);db.results=db.results.filter(g=>g.studentId!==id)}
+  log(`Xóa ${E[ent].title.toLowerCase()}: ${row.name||row.title||row.content||row.lesson||row.subject||""}`);toast("Đã xóa");render()});
+}
+
+/* ========== THÀNH PHẦN GIAO DIỆN ========== */
+const PER=10;
+function table(name,heads,rows,{actions,paged=true}={}){
+ /* rows: [{cells:[{v,h}|value], id}] ; v = giá trị xuất file, h = HTML hiển thị */
+ const q=F.q.toLowerCase(),val=c=>c&&typeof c==="object"?c.v:c;
+ if(q)rows=rows.filter(r=>r.cells.some(c=>String(val(c)??"").toLowerCase().includes(q)));
+ exportData={name,rows:[heads,...rows.map(r=>r.cells.map(c=>val(c)??""))]};
+ const pages=paged?Math.max(1,Math.ceil(rows.length/PER)):1;page=Math.min(page,pages);
+ const shown=paged?rows.slice((page-1)*PER,page*PER):rows;
+ return`<div class="card"><div class="tw"><table><thead><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join("")}${actions?'<th class="noprint">Thao tác</th>':""}</tr></thead><tbody>${shown.map(r=>`<tr>${r.cells.map(c=>`<td>${c&&typeof c==="object"?c.h:esc(c)}</td>`).join("")}${actions?`<td class="noprint">${actions(r)}</td>`:""}</tr>`).join("")||`<tr><td colspan="${heads.length+1}" class="mu">Chưa có dữ liệu phù hợp.</td></tr>`}</tbody></table></div>${pages>1?`<div class="pager"><button class="btn sm" data-act="page" data-v="${page-1}" ${page<2?"disabled":""}>‹ Trước</button><span>Trang ${page}/${pages} · ${rows.length} dòng</span><button class="btn sm" data-act="page" data-v="${page+1}" ${page>=pages?"disabled":""}>Sau ›</button></div>`:""}</div>`;
+}
+const btn=(act,label,data={},cls="")=>`<button class="btn sm ${cls}" data-act="${act}" ${Object.entries(data).map(([k,v])=>`data-${k}="${esc(v)}"`).join(" ")}>${label}</button>`;
+const rowActions=ent=>r=>{const x=byId(ent,r.id);return can(ent,x)?btn("edit","Sửa",{e:ent,id:r.id})+(ent==="teachers"&&!isPrincipal()?"":" "+btn("del","Xóa",{e:ent,id:r.id},"dan")):""};
+function head(title,sub="",{add,exp=true,classFilter=true,search=true,extra=""}={}){
+ const opts=(list,v,all)=>`<option value="">${all}</option>`+list.map(([k,l])=>`<option value="${k}" ${String(v)===String(k)?"selected":""}>${esc(l)}</option>`).join("");
+ return`<div id="printhead"><b>NTCIS System</b> — ${esc(title)} · Năm học ${F.year} · ${F.sem}<br><small>In ngày ${vd(today())} bởi ${esc(me.name)}</small></div><h1>${esc(title)}</h1><div class="mu">${esc(sub)}</div><div class="bar">
+ ${search?`<input id="q" placeholder="Lọc trong trang này…" value="${esc(F.q)}" aria-label="Lọc">`:""}
+ ${classFilter&&!is("hs","ph")?`<select data-f="grade" aria-label="Khối">${opts([[10,"Khối 10"],[11,"Khối 11"],[12,"Khối 12"]],F.grade,"Mọi khối")}</select><select data-f="classId" aria-label="Lớp">${opts(classOpts().filter(c=>!F.grade||byId("classes",c[0]).grade==F.grade),F.classId,"Mọi lớp")}</select>`:""}
+ ${extra}<span class="sp"></span>${add&&can(add,null)?btn("edit","+ Thêm",{e:add,id:""},"pri"):""}${exp?btn("excel","Excel")+btn("print","In / PDF"):""}</div>`;
+}
+const bars=(items,max,fmt=r1)=>items.map(([l,v])=>`<div class="hbar"><span>${esc(l)}</span><div><i style="width:${v==null?0:v/max*100}%"></i></div><b>${v==null?"–":fmt(v)}</b></div>`).join("");
+const tag=(t,c="")=>({v:t,h:`<span class="tag ${c}">${esc(t)}</span>`});
+const pct=n=>n==null?"–":Math.round(n)+"%";
+
+/* ========== TRANG ========== */
+const NAV=[["dashboard","▦","Tổng quan"],["timetable","🗓","Thời khóa biểu"],["journal","📘","Sổ đầu bài",["admin","bgh","gv","gvcn"]],["gradebook","📝","Sổ điểm"],["curriculum","📚","Phân phối chương trình",["admin","bgh","gv","gvcn"]],["students","🎓","Học sinh"],["teachers","👩‍🏫","Giáo viên",["admin","bgh","gv","gvcn"]],["classes","🏫","Lớp học",["admin","gv","gvcn"]],["attendance","✅","Điểm danh"],["notices","🔔","Thông báo"],["exams","🧪","Kiểm tra"],["reports","📊","Báo cáo",["admin","bgh","gvcn"]],["accounts","🔑","Tài khoản",["admin"]],["settings","⚙","Cấu hình, sao lưu",["admin"]],["log","🧾","Nhật ký",["admin","bgh"]]];
+const allowed=v=>{const n=NAV.find(x=>x[0]===v);return!!n&&(!n[3]||n[3].includes(me.role))};
+const myExams=()=>db.exams.filter(e=>inTerm(e)&&(staff()||myClasses().some(c=>c.grade===e.grade&&(!e.classId||c.id===e.classId))));
+const PAGES={
+ dashboard(){
+  const ids=myClassIds(),sts=myStudents(),dow=new Date().getDay()+1;
+  const lessons=ttWeek(curWeek()).filter(t=>t.day===dow&&(staff()?true:teacher()?t.teacherId===me.teacherId:ids.includes(t.classId)));
+  const vals=s=>SUBJECTS.map(x=>avg(gradeOf(s,x))).filter(x=>x!=null);
+  let stats;
+  if(is("hs","ph")){const s=sts[0],a=attStats(s.id);stats=[["Học sinh",s.name],["Điểm TB các môn",r1(mean(vals(s.id)))||"–"],["Chuyên cần",pct(a.rate)],["Tiết hôm nay",lessons.length]]}
+  else stats=[["Học sinh",sts.length],["Giáo viên",staff()?db.teachers.length:new Set(db.assignments.filter(a=>ids.includes(a.classId)).map(a=>a.teacherId)).size],["Lớp học",ids.length],["Tiết học hôm nay",lessons.length]];
+  const chart=is("hs","ph")?["Điểm trung bình theo môn",bars(SUBJECTS.map(s=>[s,avg(gradeOf(sts[0].id,s))]),10)]
+   :["Điểm trung bình theo lớp",bars(myClasses().map(c=>[c.name,mean(db.grades.filter(g=>inTerm(g)&&byId("students",g.studentId)?.classId===c.id&&(staff()||homeroomOf(c.id)||teaches(c.id,g.subject))).map(avg).filter(x=>x!=null))]),10)];
+  const late=db.curriculum.filter(c=>inTerm(c)&&isLate(c)&&(staff()||c.teacherId===me.teacherId)).length;
+  exportData=null;
+  return head("Xin chào, "+me.name,`${roleLabel(me)} · ${new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})}`,{exp:false,classFilter:false,search:false})+
+  `<div class="grid">${stats.map(([l,v])=>`<div class="card stat"><span class="mu">${l}</span><b style="${String(v).length>7?"font-size:18px":""}">${esc(v)}</b></div>`).join("")}</div>
+  ${late&&!is("hs","ph")?`<div class="card" style="border-color:var(--er)">⚠ Có <b>${late}</b> bài chậm tiến độ chương trình. <button class="btn sm" data-act="go" data-v="curriculum">Xem</button></div>`:""}
+  <div class="grid two"><div class="card"><h2>${chart[0]} (${F.sem})</h2>${chart[1]}</div>
+  <div class="card"><h2>Thông báo mới</h2>${myNotices().slice(0,4).map(n=>`<p style="margin-bottom:8px"><b>${esc(n.title)}</b> ${n.readBy.includes(me.id)?"":'<span class="badge">mới</span>'}<br><span class="mu">${vd(n.date)} · ${esc(n.author)}</span></p>`).join("")||'<p class="mu">Chưa có thông báo.</p>'}<button class="btn sm" data-act="go" data-v="notices">Mở trung tâm thông báo</button></div></div>
+  <div class="grid two"><div class="card"><h2>${staff()||teacher()?"Lịch công tác":"Lịch kiểm tra sắp tới"}</h2>${staff()||teacher()?db.tasks.filter(t=>t.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).map(t=>`<p><b>${vd(t.date)}</b> ${esc(t.title)} <span class="mu">· ${esc(t.place)} · ${esc(t.who)}</span> ${can("tasks",t)?btn("edit","Sửa",{e:"tasks",id:t.id})+btn("del","Xóa",{e:"tasks",id:t.id},"dan"):""}</p>`).join("")+(can("tasks",null)?btn("edit","+ Thêm lịch",{e:"tasks",id:""}):""):myExams().filter(e=>e.date>=today()).map(e=>`<p><b>${vd(e.date)} ${esc(e.time)}</b> ${esc(e.subject)} <span class="mu">· ${esc(e.room)}</span></p>`).join("")||'<p class="mu">Chưa có lịch.</p>'}</div>
+  <div class="card"><h2>Hoạt động gần đây</h2>${db.log.filter(l=>staff()||l.user===me.username).slice(0,7).map(l=>`<p>${esc(l.action)}<br><span class="mu">${esc(l.user)} · ${l.at}</span></p>`).join("")||'<p class="mu">Chưa có hoạt động.</p>'}</div></div>`;
+ },
+ lessons(tabs){
+  const rows=db.journal.filter(j=>inTerm(j)&&inClass(j.classId)&&(staff()||homeroomOf(j.classId)||j.teacherId===me.teacherId)).sort((a,b)=>b.date.localeCompare(a.date)||a.period-b.period);
+  return head("Sổ đầu bài · Tiết dạy","Sổ ghi tiết của giáo viên bộ môn",{add:"journal",extra:tabs})+
+  table("so-dau-bai",["Ngày","Tiết","Lớp","Môn","Giáo viên","Nội dung","Nhận xét","Nghỉ","Học tập, kỷ luật","Nội quy","Xếp loại","Trạng thái"],rows.map(j=>({id:j.id,cells:[{v:vd(j.date),h:vd(j.date)},j.period,cname(j.classId),j.subject,tname(j.teacherId),j.content,j.comment,j.absent,j.discipline,j.rules,j.rating,tag(j.status,j.status==="Đã xác nhận"?"ok":"")]})),{actions:r=>rowActions("journal")(r)+(is("admin","bgh")&&byId("journal",r.id).status!=="Đã xác nhận"?" "+btn("confirmJ","Xác nhận",{id:r.id},"gold"):"")});
+ },
+ curriculum(){
+  const list=db.curriculum.filter(c=>inTerm(c)&&inClass(c.classId)&&(staff()||homeroomOf(c.classId)||c.teacherId===me.teacherId));
+  const group=key=>{const m={};list.forEach(c=>{const k=key(c);m[k]=m[k]||[0,0];m[k][0]+=c.done;m[k][1]+=c.planned});return Object.entries(m).map(([k,[d,p]])=>[k,d/p*100])};
+  return head("Phân phối chương trình",`Tuần hiện tại (cấu hình): ${db.config.week||16}. Bài thuộc tuần đã qua mà thiếu tiết được cảnh báo chậm.`,{add:"curriculum"})+
+  `<div class="grid two"><div class="card"><h2>Tiến độ theo bộ môn</h2>${bars(group(c=>c.subject),100,pct)}</div><div class="card"><h2>Tiến độ theo giáo viên</h2>${bars(group(c=>tname(c.teacherId)),100,pct)}</div></div>`+
+  table("phan-phoi-chuong-trinh",["Lớp","Khối","Môn","Học kỳ","Tuần","Tiết PPCT","Tên bài","Quy định","Đã dạy","Giáo viên","Tiến độ"],list.sort((a,b)=>isLate(b)-isLate(a)||a.week-b.week).map(c=>({id:c.id,cells:[cname(c.classId),byId("classes",c.classId)?.grade,c.subject,c.sem,c.week,c.ppct,c.lesson,c.planned,c.done,tname(c.teacherId),isLate(c)?tag("⚠ Chậm","er"):c.done>=c.planned?tag("Hoàn thành","ok"):tag("Đang thực hiện")]})),{actions:rowActions("curriculum")});
+ },
+ students(){
+  const list=myStudents().filter(s=>inClass(s.classId));
+  return head(is("hs","ph")?"Hồ sơ học sinh":"Quản lý học sinh",list.length+" học sinh",{add:"students"})+
+  table("hoc-sinh",["Mã HS","Họ và tên","Ngày sinh","Lớp","Phụ huynh","SĐT phụ huynh","Học lực","Rèn luyện","Tình trạng"],list.map(s=>{const contact=staff()||is("hs","ph")||homeroomOf(s.classId);return{id:s.id,cells:[s.code,s.name,vd(s.dob),cname(s.classId),contact?s.parent:"•••",contact?s.parentPhone:"•••",(staff()||is("hs","ph")||homeroomOf(s.classId))?rank(s.id):"•••",s.conduct,s.status]}}),{actions:r=>btn("profile","Hồ sơ",{id:r.id})+" "+rowActions("students")(r)});
+ },
+ classes(){
+  const list=myClasses().filter(c=>inClass(c.id)).sort((a,b)=>a.grade-b.grade||a.name.localeCompare(b.name));
+  return head("Quản lý lớp học","Danh sách theo khối",{add:"classes"})+
+  table("lop-hoc",["Khối","Lớp","Phòng","Chủ nhiệm","Sĩ số","Học lực Tốt/Khá","Rèn luyện Tốt","Hồ sơ lớp"],list.map(c=>{const s=db.students.filter(s=>s.classId===c.id),ok=staff()||homeroomOf(c.id);return{id:c.id,cells:[c.grade,c.name,c.room,tname(c.homeroom),s.length,ok?s.filter(x=>["Tốt","Khá"].includes(rank(x.id))).length:"•••",ok?s.filter(x=>x.conduct==="Tốt").length:"•••",c.note]}}),{actions:r=>btn("roster","Học sinh",{id:r.id})+" "+rowActions("classes")(r)});
+ },
+ attendance(){
+  if(is("hs","ph")){const s=myStudents()[0],a=attStats(s.id),L={P:"Nghỉ có phép",KP:"Nghỉ không phép",M:"Đi muộn"};
+   return head("Chuyên cần",`${s.name} · tỉ lệ ${pct(a.rate)} · có phép ${a.P}, không phép ${a.KP}, muộn ${a.M}`)+table("chuyen-can",["Ngày","Trạng thái"],db.attendance.filter(x=>inTerm(x)&&x.classId===s.classId).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>({id:x.id,cells:[vd(x.date),x.marks[s.id]?tag(L[x.marks[s.id]],"er"):tag("Có mặt","ok")]})))}
+  sel.date=sel.date||today();sel.range=sel.range||"week";sel.tab=sel.tab||"mark";
+  const cls=myClasses().filter(c=>inClass(c.id));
+  const tabs=`<select data-s="tab"><option value="mark" ${sel.tab==="mark"?"selected":""}>Điểm danh</option><option value="rep" ${sel.tab==="rep"?"selected":""}>Báo cáo chuyên cần</option></select><input type="date" data-s="date" value="${sel.date}" max="${today()}" aria-label="Ngày">`;
+  if(sel.tab==="rep"){const d=new Date(sel.date+"T00:00"),a=new Date(d),b=new Date(d);
+   if(sel.range==="week"){a.setDate(d.getDate()-((d.getDay()+6)%7));b.setTime(a);b.setDate(a.getDate()+6)}if(sel.range==="month"){a.setDate(1);b.setMonth(d.getMonth()+1,0)}
+   const from=iso(a),to=iso(b);
+   return head("Báo cáo chuyên cần",`${vd(from)} – ${vd(to)}`,{extra:tabs+`<select data-s="range">${[["day","Theo ngày"],["week","Theo tuần"],["month","Theo tháng"]].map(([k,l])=>`<option value="${k}" ${sel.range===k?"selected":""}>${l}</option>`).join("")}</select>`})+
+   table("bao-cao-chuyen-can",["Mã HS","Họ và tên","Lớp","Số buổi","Có phép","Không phép","Muộn","Chuyên cần"],myStudents().filter(s=>inClass(s.classId)).map(s=>{const t=attStats(s.id,from,to);return{id:s.id,cells:[s.code,s.name,cname(s.classId),t.total,t.P,t.KP,t.M,pct(t.rate)]}}))}
+  const cid=cls.some(c=>c.id===F.classId)?F.classId:(cls.find(c=>homeroomOf(c.id))||cls[0])?.id;sel.cid=cid;
+  const rec=db.attendance.find(a=>a.classId===cid&&a.date===sel.date&&inTerm(a)),edit=cid&&can("attendance",{classId:cid});
+  const rows=db.students.filter(s=>s.classId===cid).map(s=>{const m=rec?.marks[s.id]||"",L=[["","Có mặt"],["P","Nghỉ có phép"],["KP","Nghỉ không phép"],["M","Đi muộn"]];const lab=L.find(x=>x[0]===m)[1];
+   return{id:s.id,cells:[s.code,s.name,edit?{v:lab,h:`<select data-att="${s.id}" aria-label="${esc(s.name)}">${L.map(([k,l])=>`<option value="${k}" ${k===m?"selected":""}>${l}</option>`).join("")}</select>`}:lab]}});
+  return head("Điểm danh",`Lớp ${cname(cid)} · ${vd(sel.date)} · ${rec?"đã lưu":"chưa điểm danh"}${edit?" · chọn trạng thái để tự lưu":""}`,{extra:tabs+(edit&&!rec?btn("attAll","Xác nhận cả lớp có mặt",{},"gold"):"")})+table("diem-danh",["Mã HS","Họ và tên","Trạng thái"],rows,{paged:false});
+ },
+ reports(){
+  sel.rep=sel.rep||"quality";
+  const R={quality:"Chất lượng giáo dục",rank:"Học lực",conduct:"Rèn luyện",attend:"Chuyên cần",curr:"Thực hiện chương trình",teach:"Hoạt động giảng dạy"};
+  const cls=myClasses().filter(c=>(is("admin","bgh")||homeroomOf(c.id))&&inClass(c.id)),S=c=>db.students.filter(s=>s.classId===c.id);
+  let heads,rows;const n=(c,f,v)=>S(c).filter(s=>f(s)===v).length;
+  if(sel.rep==="quality"){heads=["Lớp","Sĩ số","Điểm TB","Chuyên cần","Tiến độ CT"];rows=cls.map(c=>{const g=db.grades.filter(g=>inTerm(g)&&S(c).some(s=>s.id===g.studentId)).map(avg).filter(x=>x!=null),a=S(c).map(s=>attStats(s.id).rate).filter(x=>x!=null),cu=db.curriculum.filter(x=>inTerm(x)&&x.classId===c.id);return[c.name,S(c).length,r1(mean(g)),pct(mean(a)),cu.length?pct(cu.reduce((t,x)=>t+x.done,0)/cu.reduce((t,x)=>t+x.planned,0)*100):"–"]})}
+  if(sel.rep==="rank"){const k=["Tốt","Khá","Đạt","Chưa đạt","Chưa đủ điểm"];heads=["Lớp",...k];rows=cls.map(c=>[c.name,...k.map(v=>n(c,s=>rank(s.id),v))])}
+  if(sel.rep==="conduct"){const k=["Tốt","Khá","Đạt","Chưa đạt"];heads=["Lớp",...k];rows=cls.map(c=>[c.name,...k.map(v=>n(c,s=>s.conduct,v))])}
+  if(sel.rep==="attend"){heads=["Lớp","Lượt có phép","Lượt không phép","Lượt muộn","Chuyên cần"];rows=cls.map(c=>{const a=S(c).map(s=>attStats(s.id)),sum=k=>a.reduce((t,x)=>t+x[k],0);return[c.name,sum("P"),sum("KP"),sum("M"),pct(mean(a.map(x=>x.rate).filter(x=>x!=null)))]})}
+  if(sel.rep==="curr"){heads=["Lớp","Môn","Quy định","Đã dạy","Bài chậm"];rows=cls.flatMap(c=>SUBJECTS.map(s=>{const l=db.curriculum.filter(x=>inTerm(x)&&x.classId===c.id&&x.subject===s);return l.length?[c.name,s,l.reduce((t,x)=>t+x.planned,0),l.reduce((t,x)=>t+x.done,0),l.filter(isLate).length]:null}).filter(Boolean))}
+  if(sel.rep==="teach"){heads=["Giáo viên","Bộ môn","Tiết/tuần","Tiết đã ghi sổ","Đã xác nhận"];rows=db.teachers.filter(t=>staff()||db.assignments.some(a=>a.teacherId===t.id&&cls.some(c=>c.id===a.classId))).map(t=>{const own=x=>inTerm(x)&&x.teacherId===t.id&&cls.some(c=>c.id===x.classId),j=db.journal.filter(own);return[t.name,t.dept,ttWeek(curWeek()).filter(own).length,j.length,j.filter(x=>x.status==="Đã xác nhận").length]})}
+  return head("Báo cáo và thống kê","Báo cáo "+R[sel.rep].toLowerCase(),{extra:`<select data-s="rep">${Object.entries(R).map(([k,l])=>`<option value="${k}" ${k===sel.rep?"selected":""}>${l}</option>`).join("")}</select>`})+table("bao-cao-"+sel.rep,heads,rows.map((r,i)=>({id:i,cells:r})),{paged:false});
+ },
+ accounts(){
+  return head("Tài khoản và phân quyền","Chỉ Super Admin",{exp:false,classFilter:false,extra:btn("user","+ Tạo tài khoản",{id:""},"pri")})+
+  table("tai-khoan",["Tên đăng nhập","Họ tên","Vai trò","Liên kết","Trạng thái"],db.users.map(u=>({id:u.id,cells:[u.username,u.name,roleLabel(u),tname(u.teacherId)||sname(u.studentId),tag(u.active?"Hoạt động":"Đã khóa",u.active?"ok":"er")]})),{actions:r=>btn("user","Sửa",{id:r.id})+(r.id!==me.id?" "+btn("delUser","Xóa",{id:r.id},"dan"):"")});
+ },
+ settings(){
+  const c=db.config;exportData=null;
+  return head("Cấu hình và sao lưu","Công thức điểm, năm học, dữ liệu",{exp:false,classFilter:false,search:false})+
+  `<div class="grid two"><div class="card"><h2>Quy định tính điểm</h2><p>Hệ số TX ${c.wTx} · GK ${c.wGk} · CK ${c.wCk}<br>Ngưỡng: Tốt ${c.excellent} · Khá ${c.good} · Đạt ${c.pass} · sàn ${c.fail} · số môn tối thiểu ${c.minCount}<br>Tuần học hiện tại: ${c.week||16}</p>${btn("config","Sửa cấu hình")}</div>
+  <div class="card"><h2>Năm học</h2><p>${db.years.map(esc).join(", ")} · mỗi năm có HK1, HK2</p>${btn("addYear","+ Thêm năm học")}</div>
+  <div class="card"><h2>Sao lưu và khôi phục</h2><p class="mu">File sao lưu chứa toàn bộ dữ liệu học sinh và mã băm mật khẩu. Hãy cất giữ cẩn thận.</p><div class="bar">${btn("backup","Tải file sao lưu",{},"gold")}<label class="btn sm">Khôi phục từ file<input type="file" id="restore" accept=".json" hidden></label>${btn("reset","Đặt lại dữ liệu mẫu",{},"dan")}</div></div></div>`;
+ },
+ log(){return head("Nhật ký hoạt động","500 thao tác gần nhất",{classFilter:false})+table("nhat-ky",["Thời gian","Tài khoản","Thao tác"],db.log.map(l=>({id:l.id,cells:[l.at,l.user,l.action]})))}
+};
+function isLate(c){return c.week<(db.config.week||16)&&c.done<c.planned}
+
+/* =====================================================================
+   NTCIS System 2.0 – Academic Management Upgrade
+   ===================================================================== */
+const VERSION="2.0";
+const isBGH=()=>is("admin","bgh");
+const isPrincipal=()=>is("admin")||(is("bgh")&&me.title==="Hiệu trưởng");
+const roleLabel=u=>u.role==="bgh"?(u.title||"Ban giám hiệu"):ROLES[u.role];
+const opts=(list,v)=>list.map(x=>{const[k,l]=Array.isArray(x)?x:[x,x];return`<option value="${esc(k)}" ${String(k)===String(v??"")?"selected":""}>${esc(l)}</option>`}).join("");
+const selS=(key,list,label)=>`<select data-s="${key}" aria-label="${label}">${opts(list,sel[key])}</select>`;
+const now=()=>new Date().toLocaleString("vi-VN");
+const nowLocal=()=>{const d=new Date();return iso(d)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+
+/* ---------- Chuyển dữ liệu 1.0 -> 2.0: chỉ thêm trường, không xóa gì ---------- */
+async function migrate(d){
+ if(d.v===2)return d;
+ const Y="2026-2027",S="HK1";
+ d.assignments.forEach(a=>{a.year??=Y;a.sem??=S;a.periods??=d.timetable.filter(t=>t.year===a.year&&t.sem===a.sem&&t.classId===a.classId&&t.subject===a.subject).length||1});
+ d.timetable.forEach(t=>t.week??=0);                       // lịch cũ trở thành "Mẫu chung"
+ d.teachers.forEach(t=>t.active??=true);
+ d.users.forEach(u=>{if(u.role==="bgh"){u.title??="Hiệu trưởng";if(u.name==="Ban giám hiệu")u.name="Hiệu trưởng"}});
+ d.notices.forEach(n=>{n.status??="published";n.publishAt??=n.date+"T00:00";n.grade??="";n.events??=[]});
+ d.exams.forEach(e=>{e.classId??="";e.period??="";e.note??=""});
+ d.weekly??=[];d.books??=[];d.ttWeeks??=[];
+ if(!d.users.some(u=>u.username==="hieupho")){const salt=uid();d.users.push({id:"u-hieupho",username:"hieupho",name:"Hiệu phó",role:"bgh",title:"Hiệu phó",salt,hash:await hashPw(DEMO_PW,salt),active:true,teacherId:"",studentId:""})}
+ d.v=2;return d;
+}
+
+/* ---------- Tuần học ---------- */
+function weekStart(year,sem,week){const y=year.split("-").map(Number);const d=sem==="HK1"?new Date(y[0],8,5):new Date(y[1],0,8);
+ d.setDate(d.getDate()+((8-d.getDay())%7)+(week-1)*7);return d}
+const weekRange=(w,year=F.year,sem=F.sem)=>{const a=weekStart(year,sem,w),b=new Date(a);b.setDate(a.getDate()+5);return[iso(a),iso(b)]};
+const maxWeek=()=>F.sem==="HK1"?18:17;
+function curWeek(){const d=Math.floor((new Date().setHours(12)-weekStart(F.year,F.sem,1))/6048e5)+1;return d<1?1:Math.min(d,maxWeek())}
+const weekLabel=w=>`Tuần ${w} (${vd(weekRange(w)[0]).slice(0,5)}–${vd(weekRange(w)[1]).slice(0,5)})`;
+const weekList=()=>Array.from({length:maxWeek()},(_,i)=>[i+1,weekLabel(i+1)]);
+
+/* ---------- Thời khóa biểu theo tuần ---------- */
+const wkey=(cid,w)=>[F.year,F.sem,cid,w].join("|");
+const materialized=(cid,w)=>db.ttWeeks.includes(wkey(cid,w));
+const ttOf=(cid,w)=>db.timetable.filter(t=>inTerm(t)&&t.classId===cid&&t.week===(w&&materialized(cid,w)?w:0));
+const ttWeek=w=>db.classes.flatMap(c=>ttOf(c.id,w));
+function materialize(cid,w){const map={};if(!w||materialized(cid,w))return map;
+ ttOf(cid,0).forEach(t=>{const n={...t,id:uid(),week:w};map[t.id]=n.id;db.timetable.push(n)});db.ttWeeks.push(wkey(cid,w));return map}
+function ttConflict(){
+ const weeks=[0,...new Set(db.ttWeeks.filter(k=>k.startsWith(F.year+"|"+F.sem+"|")).map(k=>+k.split("|")[3]))];
+ for(const w of weeks){const seen={},at=w?` (tuần ${w})`:"";
+  for(const t of ttWeek(w)){const slot=`Thứ ${t.day} tiết ${t.period}`;
+   for(const[key,msg]of[["c"+t.classId,`Lớp ${cname(t.classId)} có hai môn cùng ${slot}`],["t"+t.teacherId,`Giáo viên ${tname(t.teacherId)} bị xếp hai lớp cùng ${slot}`],["r"+t.room.trim().toLowerCase(),`Phòng ${t.room} có hai lớp cùng ${slot}`]]){
+    const k=key+"|"+t.day+"|"+t.period;if(seen[k])return msg+at;seen[k]=1}}}
+ return"";
+}
+/* Thực hiện thay đổi; nếu sinh xung đột thì hoàn tác toàn bộ */
+function transaction(fn){const snap=JSON.stringify([db.timetable,db.ttWeeks,db.assignments]);
+ try{fn();const c=ttConflict();if(c)throw Error("⚠ "+c)}catch(e){[db.timetable,db.ttWeeks,db.assignments]=JSON.parse(snap);throw e}}
+
+/* ---------- Phân công giảng dạy ---------- */
+const teaches=(cid,sub)=>db.assignments.some(a=>a.teacherId===me.teacherId&&a.classId===cid&&a.year===F.year&&(!sub||(a.subject===sub&&a.sem===F.sem)));
+const findAsg=(cid,sub)=>db.assignments.find(a=>a.classId===cid&&a.subject===sub&&inTerm(a));
+const activeT=()=>db.teachers.filter(t=>t.active!==false);
+const tOpts=()=>activeT().map(t=>[t.id,t.name]);
+const termSlots=a=>db.timetable.filter(t=>t.year===a.year&&t.sem===a.sem&&t.classId===a.classId&&t.subject===a.subject);
+function saveAssignment(a,old){
+ if(db.assignments.some(x=>x.id!==a.id&&x.year===a.year&&x.sem===a.sem&&x.classId===a.classId&&x.subject===a.subject))throw Error("Môn này của lớp đã được phân công cho giáo viên khác trong học kỳ");
+ if(!(a.periods>=1&&a.periods<=30))throw Error("Số tiết phải từ 1 đến 30");
+ const keep={year:F.year,sem:F.sem};Object.assign(F,{year:a.year,sem:a.sem});
+ try{transaction(()=>{
+  if(old&&(old.classId!==a.classId||old.subject!==a.subject||old.year!==a.year||old.sem!==a.sem)){const gone=new Set(termSlots(old));db.timetable=db.timetable.filter(t=>!gone.has(t))}
+  if(old)db.assignments[db.assignments.findIndex(x=>x.id===old.id)]=a;else db.assignments.push(a);
+  termSlots(a).forEach(t=>t.teacherId=a.teacherId);          // đồng bộ sang TKB giáo viên
+ })}finally{Object.assign(F,keep)}
+ log(`Phân công ${tname(a.teacherId)} dạy ${a.subject} lớp ${cname(a.classId)} (${a.periods} tiết, ${a.year} ${a.sem})`);
+}
+function asgForm(tid,id){
+ if(!isBGH())return toast("Chỉ BGH được phân công",true);
+ const old=id?db.assignments.find(a=>a.id===id):null,v=old||{year:F.year,sem:F.sem,periods:2,subject:byId("teachers",tid)?.dept,classId:db.classes[0].id};
+ modal(`<h2>${old?"Sửa":"Thêm"} phân công · ${esc(tname(tid))}</h2><form id="mf">
+ <label class="f"><span>Năm học</span><select name="year">${opts(db.years,v.year)}</select></label><label class="f"><span>Học kỳ</span><select name="sem">${opts(["HK1","HK2"],v.sem)}</select></label>
+ <label class="f"><span>Khối lớp</span><select name="grade" id="ag">${opts([10,11,12],byId("classes",v.classId)?.grade)}</select></label><label class="f"><span>Lớp</span><select name="classId" id="ac" required></select></label>
+ <label class="f"><span>Môn học</span><select name="subject">${opts(SUBJECTS,v.subject)}</select></label><label class="f"><span>Số tiết được phân công / tuần</span><input name="periods" type="number" min="1" max="30" value="${v.periods}" required></label>
+ <div class="bar"><span class="sp"></span><button type="button" class="btn" data-act="tProfile" data-id="${tid}">Quay lại</button><button class="btn pri">Lưu</button></div></form>`);
+ const fill=()=>$("#ac").innerHTML=opts(db.classes.filter(c=>c.grade==$("#ag").value).map(c=>[c.id,c.name]),v.classId);$("#ag").onchange=fill;fill();
+ $("#mf").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  try{saveAssignment({id:old?.id||uid(),teacherId:tid,classId:f.classId,subject:f.subject,year:f.year,sem:f.sem,periods:+f.periods},old);toast("Đã phân công và đồng bộ TKB, sổ điểm");render();A.tProfile({id:tid})}catch(err){toast(err.message,true)}};
+}
+function delAssignment(id){
+ if(!isBGH())return;const a=db.assignments.find(x=>x.id===id),slots=termSlots(a);
+ confirmBox(`Gỡ phân công ${a.subject} lớp ${cname(a.classId)}? ${slots.length} tiết TKB liên quan sẽ được gỡ. Điểm đã nhập vẫn được giữ.`,()=>{
+  db.assignments=db.assignments.filter(x=>x!==a);db.timetable=db.timetable.filter(t=>!slots.includes(t));log(`Gỡ phân công ${a.subject} lớp ${cname(a.classId)} của ${tname(a.teacherId)}`);toast("Đã gỡ phân công");render()},"Gỡ");
+}
+
+/* ---------- Form tiết học TKB ---------- */
+function ttForm(id,preset={}){
+ if(!can("timetable"))return toast("Bạn không có quyền sửa thời khóa biểu",true);
+ const old=id?byId("timetable",id):null,w=+sel.week||0,v=old||{classId:db.classes[0].id,day:2,period:1,subject:SUBJECTS[0],room:db.classes[0].room,...preset};
+ formBox(`${old?"Sửa":"Thêm"} tiết học · ${F.year} ${F.sem} · ${w?"Tuần "+w:"Mẫu chung"}`,[
+  ["classId","Khối / Lớp","select",db.classes.map(c=>[c.id,`Khối ${c.grade} – ${c.name}`])],["day","Thứ","select",[2,3,4,5,6,7].map(d=>[d,"Thứ "+d])],["period","Tiết","select",[1,2,3,4,5,6,7,8,9,10]],
+  ["subject","Môn","select",SUBJECTS],["teacherId","Giáo viên (bỏ trống = theo phân công)","select",[["","— Theo phân công —"],...tOpts()],1],["room","Phòng học"]],{...v,teacherId:old?.teacherId||""},f=>{
+  const asg=findAsg(f.classId,f.subject);
+  if(!asg&&!f.teacherId)throw Error("Môn này chưa được phân công, hãy chọn giáo viên");
+  if(asg&&f.teacherId&&f.teacherId!==asg.teacherId)throw Error(`Môn này đã phân công cho ${tname(asg.teacherId)}. Hãy đổi tại Giáo viên › Phân công`);
+  transaction(()=>{
+   const map=materialize(f.classId,w);if(old&&old.classId!==f.classId)materialize(old.classId,w);
+   const slot={id:old?(map[old.id]||old.id):uid(),year:F.year,sem:F.sem,week:w,classId:f.classId,day:+f.day,period:+f.period,subject:f.subject,teacherId:asg?.teacherId||f.teacherId,room:f.room};
+   let i=db.timetable.findIndex(t=>t.id===slot.id);
+   if(old&&old.classId!==f.classId){db.timetable=db.timetable.filter(t=>!(t.week===w&&t.classId===old.classId&&inTerm(t)&&t.day===old.day&&t.period===old.period));i=-1}
+   if(i<0)db.timetable.push(slot);else db.timetable[i]=slot;
+   if(!asg)db.assignments.push({id:uid(),year:F.year,sem:F.sem,classId:f.classId,subject:f.subject,teacherId:slot.teacherId,periods:1});
+  });
+  log(`${old?"Sửa":"Thêm"} TKB ${cname(f.classId)} Thứ ${f.day} tiết ${f.period}: ${f.subject}${w?" (tuần "+w+")":""}`);toast("Đã lưu thời khóa biểu");
+ });
+}
+function copyForm(){
+ if(!can("timetable"))return;
+ formBox("Sao chép thời khóa biểu giữa các tuần",[["src","Từ","select",[[0,"Mẫu chung"],...weekList()]],["from","Đến tuần (bắt đầu)","select",weekList()],["to","Đến tuần (kết thúc)","select",weekList()],["classId","Phạm vi","select",[["","Toàn trường"],...db.classes.map(c=>[c.id,c.name])],1]],
+ {src:+sel.week||0,from:Math.min(curWeek()+1,maxWeek()),to:Math.min(curWeek()+1,maxWeek())},f=>{
+  const s=+f.src,a=+f.from,b=+f.to;if(b<a)throw Error("Tuần kết thúc phải sau tuần bắt đầu");
+  const cls=f.classId?[f.classId]:db.classes.map(c=>c.id);
+  confirmBox(`Ghi đè TKB ${f.classId?"lớp "+cname(f.classId):"toàn trường"} từ tuần ${a} đến ${b}?`,()=>{try{transaction(()=>{
+    const source=cls.flatMap(c=>ttOf(c,s).map(t=>({...t})));
+    for(let w=a;w<=b;w++){if(w===s)continue;cls.forEach(c=>{db.timetable=db.timetable.filter(t=>!(inTerm(t)&&t.classId===c&&t.week===w));if(!materialized(c,w))db.ttWeeks.push(wkey(c,w))});source.forEach(t=>db.timetable.push({...t,id:uid(),week:w}))}
+   });log(`Sao chép TKB từ ${s?"tuần "+s:"mẫu chung"} sang tuần ${a}–${b}`);toast("Đã sao chép")}catch(e){toast(e.message,true)}render()},"Sao chép");
+  return false;
+ });
+}
+/* formBox đóng hộp thoại khi onOk != false; copyForm giữ hộp xác nhận bằng cách trả về false */
+
+/* ---------- Sổ đầu bài tuần ---------- */
+const WST=["Chưa cập nhật","Chờ xác nhận","Yêu cầu chỉnh sửa","Đã xác nhận"];
+const wrec=(cid,w)=>db.weekly.find(r=>inTerm(r)&&r.classId===cid&&r.week===w);
+const wcanEdit=(cid,w)=>(is("admin")||homeroomOf(cid))&&["Chưa cập nhật","Yêu cầu chỉnh sửa"].includes(wrec(cid,w)?.status||"Chưa cập nhật")&&w<=curWeek();
+function weekAbsent(cid,w){const[a,b]=weekRange(w);return db.attendance.filter(x=>inTerm(x)&&x.classId===cid&&x.date>=a&&x.date<=b).reduce((n,x)=>n+Object.values(x.marks).filter(m=>m==="P"||m==="KP").length,0)}
+function wform(cid,w){
+ if(!wcanEdit(cid,w))return toast("Sổ này không thể chỉnh sửa lúc này",true);
+ const r=wrec(cid,w);
+ formBox(`Sổ đầu bài ${cname(cid)} · Tuần ${w}`,[["comment","Nhận xét của lớp","area"],["absent","Số lượt học sinh nghỉ (gợi ý từ điểm danh)","number"],["rules","Thực hiện nội quy","select",["Thực hiện tốt","Cần nhắc nhở","Có vi phạm"]],["rating","Xếp loại hoạt động lớp","select",["Tốt","Khá","Trung bình","Yếu"]]],
+  r||{absent:weekAbsent(cid,w)},v=>{if(!(Number.isInteger(v.absent)&&v.absent>=0))throw Error("Số học sinh nghỉ không hợp lệ");
+   if(!wcanEdit(cid,w))throw Error("Sổ đã được gửi, không thể sửa");
+   if(r){db.history.unshift({at:now(),user:me.username,ent:"weekly",id:r.id,before:{...r},after:v});Object.assign(r,v)}else db.weekly.push({id:uid(),year:F.year,sem:F.sem,week:w,classId:cid,status:"Chưa cập nhật",feedback:"",confirmedBy:"",...v});
+   log(`Cập nhật sổ đầu bài ${cname(cid)} tuần ${w}`);toast("Đã lưu. Bấm “Gửi BGH” khi hoàn tất")});
+}
+function weeklyPage(tabs){
+ sel.week2??=curWeek();sel.wst??="";
+ const weeks=sel.week2==="all"?Array.from({length:curWeek()},(_,i)=>curWeek()-i):[Math.min(+sel.week2,maxWeek())];
+ const cls=myClasses().filter(c=>inClass(c.id)&&(isBGH()||homeroomOf(c.id)));
+ const all=weeks.flatMap(w=>cls.map(c=>({c,w,r:wrec(c.id,w),st:wrec(c.id,w)?.status||"Chưa cập nhật"})));
+ const list=all.filter(x=>!sel.wst||x.st===sel.wst);
+ const count=s=>all.filter(x=>x.st===s).length;
+ return head("Sổ đầu bài điện tử",isBGH()?"Theo dõi sổ theo tuần của tất cả các lớp":"Sổ đầu bài tuần của lớp chủ nhiệm",{extra:tabs+selS("week2",[["all","Tất cả tuần đến nay"],...weekList()],"Tuần")+selS("wst",[["","Mọi trạng thái"],...WST.map(s=>[s,s])],"Trạng thái")})+
+ `<div class="grid">${WST.map(s=>`<div class="card stat"><span class="mu">${s}</span><b>${count(s)}</b></div>`).join("")}</div>`+
+ table("so-dau-bai-tuan",["Tuần","Lớp","Giáo viên chủ nhiệm","Nhận xét","Nghỉ","Nội quy","Xếp loại","Trạng thái"],list.map(({c,w,r,st})=>({id:c.id+":"+w,cells:[{v:w,h:esc(weekLabel(w))},c.name,tname(c.homeroom),r?.comment||"",r?r.absent:"",r?.rules||"",r?.rating||"",{v:st,h:`<span class="tag ${st==="Đã xác nhận"?"ok":st==="Yêu cầu chỉnh sửa"?"er":""}">${st}</span>${st==="Yêu cầu chỉnh sửa"&&r.feedback?`<br><small class="mu">BGH: ${esc(r.feedback)}</small>`:""}`}]})),
+ {actions:row=>{const[cid,w]=row.id.split(":"),r=wrec(cid,+w),o=[],d={id:cid,w};
+  if(wcanEdit(cid,+w)){o.push(btn("wEdit","Cập nhật",d));if(r)o.push(btn("wSubmit","Gửi BGH",d,"gold"))}
+  if(isBGH()&&r?.status==="Chờ xác nhận")o.push(btn("wConfirm","Xác nhận",d,"gold"),btn("wReturn","Yêu cầu sửa",d));
+  if(isBGH()&&r?.status==="Đã xác nhận")o.push(btn("wReturn","Yêu cầu sửa",d));
+  return o.join(" ")||'<span class="mu">—</span>'}});
+}
+
+/* ---------- Sổ điểm theo giáo viên bộ môn ---------- */
+const bkey=(cid,sub)=>[F.year,F.sem,cid,sub].join("|");
+const bookOf=(cid,sub)=>db.books.find(b=>b.key===bkey(cid,sub))||{key:bkey(cid,sub),status:"Đang nhập",locked:false,note:""};
+function setBook(cid,sub,patch){let b=db.books.find(b=>b.key===bkey(cid,sub));if(!b){b=bookOf(cid,sub);db.books.push(b)}Object.assign(b,patch);save()}
+const books=()=>db.assignments.filter(a=>inTerm(a)&&(isBGH()||a.teacherId===me.teacherId||homeroomOf(a.classId)));
+const bookName=a=>`Sổ điểm ${a.subject} – Lớp ${cname(a.classId)} – GV ${tname(a.teacherId)}`;
+const bookTag=b=>`<span class="tag ${b.status==="Đã xác nhận"?"ok":b.status==="Yêu cầu chỉnh sửa"?"er":""}">${b.status}</span> ${b.locked?'<span class="tag er">🔒 Đã khóa</span>':""}`;
+function bookList(){
+ sel.gt??="";sel.gs??="";sel.gst??="";
+ const mine=books();const list=mine.filter(a=>inClass(a.classId)&&(!sel.gt||a.teacherId===sel.gt)&&(!sel.gs||a.subject===sel.gs)&&(!sel.gst||(sel.gst==="locked"?bookOf(a.classId,a.subject).locked:bookOf(a.classId,a.subject).status===sel.gst)))
+  .sort((a,b)=>cname(a.classId).localeCompare(cname(b.classId))||a.subject.localeCompare(b.subject));
+ const tf=isBGH()?selS("gt",[["","Mọi giáo viên"],...[...new Set(mine.map(a=>a.teacherId))].map(i=>[i,tname(i)])],"Giáo viên"):"";
+ return head("Sổ điểm điện tử",`Mỗi GVBM một sổ theo lớp và môn · ${F.year} · ${F.sem}`,{extra:tf+selS("gs",[["","Mọi môn"],...SUBJECTS.map(s=>[s,s])],"Môn")+selS("gst",[["","Mọi trạng thái"],["Đang nhập","Đang nhập"],["Chờ xác nhận","Chờ xác nhận"],["Yêu cầu chỉnh sửa","Yêu cầu chỉnh sửa"],["Đã xác nhận","Đã xác nhận"],["locked","Đã khóa"]],"Trạng thái")})+
+ table("danh-sach-so-diem",["Lớp","Môn","Giáo viên","Sĩ số","Đã đủ điểm","Trạng thái"],list.map(a=>{const s=db.students.filter(s=>s.classId===a.classId),b=bookOf(a.classId,a.subject);return{id:a.id,cells:[cname(a.classId),a.subject,tname(a.teacherId),s.length,`${s.filter(x=>avg(gradeOf(x.id,a.subject))!=null).length}/${s.length}`,{v:b.status+(b.locked?" (khóa)":""),h:bookTag(b)}]}}),{actions:r=>btn("openBook","Mở sổ",{id:r.id},"pri")});
+}
+function bookDetail(a){
+ const b=bookOf(a.classId,a.subject),sts=db.students.filter(s=>s.classId===a.classId),own=teacher()&&a.teacherId===me.teacherId;
+ const edit=can("grades",{studentId:sts[0]?.id,subject:a.subject}),d={id:a.id};
+ const act=[btn("closeBook","‹ Danh sách sổ")];
+ if(edit)act.push(btn("saveBook","Lưu sổ điểm",d));
+ if(own&&!b.locked&&b.status!=="Chờ xác nhận"&&b.status!=="Đã xác nhận")act.push(btn("sendBook","Gửi BGH xác nhận",d,"gold"));
+ if(isBGH()){if(b.status!=="Đã xác nhận")act.push(btn("okBook","Xác nhận sổ",d,"gold"));act.push(btn("rejectBook",b.status==="Đã xác nhận"?"Yêu cầu chỉnh sửa":"Từ chối, yêu cầu sửa",d),btn("lockBook",b.locked?"🔓 Mở khóa":"🔒 Khóa sổ",d,b.locked?"":"dan"))}
+ act.push(btn("gradeHist","Lịch sử sửa điểm"));
+ const rows=sts.map(s=>{const g=gradeOf(s.id,a.subject)||{};const cell=k=>edit?{v:g[k]??"",h:`<input class="score" type="number" min="0" max="10" step="0.1" value="${g[k]??""}" data-grade="${k}" data-sid="${s.id}" aria-label="${k} ${esc(s.name)}">`}:(g[k]??"");
+  return{id:s.id,cells:[s.code,s.name,cell("tx1"),cell("tx2"),cell("tx3"),cell("gk"),cell("ck"),{v:r1(avg(g)),h:`<b id="av-${s.id}">${r1(avg(g))||"–"}</b>`}]}});
+ return head(bookName(a),`${F.year} · ${F.sem} · hệ số TX ${db.config.wTx}, GK ${db.config.wGk}, CK ${db.config.wCk}${b.savedAt?" · lưu lần cuối "+b.savedAt:""}`,{classFilter:false,extra:act.join("")})+
+ `<div class="card">${bookTag(b)}${b.locked?` <span class="mu">Khóa bởi ${esc(b.lockedBy)}${own&&!isBGH()?" · bạn không thể sửa điểm":""}</span>`:""}${b.note&&b.status==="Yêu cầu chỉnh sửa"?`<p>Yêu cầu của BGH: ${esc(b.note)}</p>`:""}</div>`+
+ table("so-diem-"+a.subject+"-"+cname(a.classId),["Mã HS","Họ và tên","TX1","TX2","TX3","Giữa kỳ","Cuối kỳ","TB môn"],rows,{paged:false});
+}
+const selBook=()=>books().find(a=>a.id===sel.book);
+
+/* ---------- Thông báo ---------- */
+const AUD=[["gv","Giáo viên"],["hs","Học sinh"],["ph","Phụ huynh"]];
+const nState=n=>n.deleted?"Đã xóa":n.status==="recalled"?"Đã thu hồi":n.status==="draft"?"Bản nháp":n.publishAt>nowLocal()?"Đã lên lịch":"Đã đăng";
+const nTarget=n=>{const who=["gv","hs","ph"].filter(k=>n.audience.includes(k)||(k==="gv"&&n.audience.includes("gvcn")));return(who.length===3?"GV, HS, PH":who.map(k=>AUD.find(a=>a[0]===k)[1]).join(", "))+" · "+(n.classId?"Lớp "+cname(n.classId):n.grade?"Khối "+n.grade:"Toàn trường")};
+function nVisible(n){
+ if(nState(n)!=="Đã đăng")return false;
+ if(!(n.audience.includes(me.role)||(me.role==="gvcn"&&n.audience.includes("gv"))))return false;
+ return(!n.classId||myClassIds().includes(n.classId))&&(!n.grade||myClasses().some(c=>c.grade==n.grade));
+}
+const myNotices=()=>db.notices.filter(n=>isBGH()?!n.deleted:nVisible(n)).sort((a,b)=>b.publishAt.localeCompare(a.publishAt));
+const unread=()=>myNotices().filter(n=>nState(n)==="Đã đăng"&&!n.readBy.includes(me.id)).length;
+const nEvent=(n,a)=>{n.events.push({at:now(),user:me.username,action:a});log(`${a} thông báo: ${n.title}`)};
+function noticeForm(id){
+ if(!can("notices"))return toast("Chỉ BGH được quản lý thông báo",true);
+ const old=id?byId("notices",id):null;
+ const v=old?{...old,audience:old.audience.includes("gvcn")&&!old.audience.includes("gv")?[...old.audience,"gv"]:old.audience,scope:old.classId?"c:"+old.classId:old.grade?"g:"+old.grade:"",mode:old.status==="draft"?"draft":old.publishAt>nowLocal()?"later":"now"}:{audience:["gv","hs","ph"],mode:"now",publishAt:nowLocal()};
+ formBox(old?"Cập nhật thông báo":"Tạo thông báo",[["title","Tiêu đề"],["body","Nội dung","area"],["type","Loại","select",["Ban giám hiệu","Lịch kiểm tra","Lịch nghỉ học","Khác",...(old?.type==="Giáo viên chủ nhiệm"?["Giáo viên chủ nhiệm"]:[])]],["audience","Đối tượng nhận","checks",AUD],
+  ["scope","Phạm vi","select",[["","Toàn trường"],...[10,11,12].map(g=>["g:"+g,"Khối "+g]),...db.classes.map(c=>["c:"+c.id,"Lớp "+c.name])],1],["mode","Hình thức","select",[["now","Đăng ngay"],["later","Lên lịch đăng"],["draft","Lưu nháp"]]],["publishAt","Thời điểm đăng (khi lên lịch)","datetime-local",null,1]],v,f=>{
+  if(f.mode==="later"&&!(f.publishAt>nowLocal()))throw Error("Thời điểm lên lịch phải ở tương lai");
+  const n=old||{id:uid(),date:today(),author:me.title||me.name,authorId:me.id,readBy:[],events:[],publishAt:nowLocal()};
+  if(old)db.history.unshift({at:now(),user:me.username,ent:"notices",id:n.id,before:JSON.parse(JSON.stringify(old)),after:f});
+  const wasLive=old&&nState(old)==="Đã đăng";
+  Object.assign(n,{title:f.title,body:f.body,type:f.type,audience:f.audience.includes("gv")?[...f.audience.filter(x=>x!=="gvcn"),"gvcn"]:f.audience,classId:f.scope.startsWith("c:")?f.scope.slice(2):"",grade:f.scope.startsWith("g:")?f.scope.slice(2):"",
+   status:f.mode==="draft"?"draft":"published",publishAt:f.mode==="later"?f.publishAt:f.mode==="now"?(wasLive?old.publishAt:nowLocal()):n.publishAt,deleted:false});
+  n.date=n.publishAt.slice(0,10);n.readBy=[];if(!old)db.notices.push(n);
+  nEvent(n,f.mode==="draft"?"Lưu nháp":f.mode==="later"?"Lên lịch":old?"Cập nhật":"Đăng");toast("Đã lưu thông báo");
+ });
+}
+
+/* ---------- Trang ---------- */
+Object.assign(PAGES,{
+ timetable(){
+  const modes=is("hs","ph")?[["class","Theo lớp"]]:[["school","Toàn trường"],["class","Theo lớp"],["teacher","Theo giáo viên"],["room","Theo phòng"]].filter(m=>isBGH()||m[0]!=="school");
+  sel.mode??=me.role==="gv"?"teacher":"class";sel.week??=curWeek();const w=+sel.week;
+  const all=ttWeek(w).filter(t=>isBGH()||myClassIds().includes(t.classId)||t.teacherId===me.teacherId);
+  const list=sel.mode==="class"?classOpts().filter(c=>inClass(c[0])):sel.mode==="teacher"?(teacher()?[[me.teacherId,tname(me.teacherId)]]:db.teachers.map(t=>[t.id,t.name])):sel.mode==="room"?[...new Set(all.map(t=>t.room))].sort().map(r=>[r,r]):[];
+  if(!list.some(x=>x[0]===sel.key))sel.key=list[0]?.[0];
+  const edit=can("timetable"),cell=(t,show)=>`<b>${esc(t.subject)}</b>${show.c?esc(cname(t.classId))+"<br>":""}${show.t?esc(tname(t.teacherId))+"<br>":""}<span class="mu">${esc(t.room)}</span>${edit?`<div class="noprint">${btn("ttEdit","✎",{id:t.id})} ${btn("ttDel","✕",{id:t.id},"dan")}</div>`:""}`;
+  const extra=selS("mode",modes,"Chế độ xem")+(sel.mode==="school"?"":selS("key",list,"Đối tượng"))+selS("week",[[0,"Mẫu chung"],...weekList()],"Tuần")+(edit?btn("ttEdit","+ Thêm tiết",{id:""},"pri")+btn("ttCopy","Sao chép tuần"):"");
+  const rows=sel.mode==="school"?all:all.filter(t=>t[{class:"classId",teacher:"teacherId",room:"room"}[sel.mode]]===sel.key);
+  const max=Math.max(5,...rows.map(t=>t.period)),days=[2,3,4,5,6,7];let body,xr;
+  if(sel.mode==="school"){const cls=db.classes.filter(c=>inClass(c.id));xr=[["Thứ","Tiết",...cls.map(c=>c.name)]];body="";
+   days.forEach(d=>{for(let p=1;p<=max;p++){const r=cls.map(c=>rows.find(t=>t.classId===c.id&&t.day===d&&t.period===p));if(!r.some(Boolean))continue;
+     xr.push([d,p,...r.map(t=>t?`${t.subject} - ${tname(t.teacherId)} - ${t.room}`:"")]);body+=`<tr><th>T${d} · tiết ${p}</th>${r.map(t=>`<td>${t?cell(t,{t:1}):""}</td>`).join("")}</tr>`}});
+   body=`<thead><tr><th style="width:90px"></th>${cls.map(c=>`<th>${esc(c.name)}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+  }else{xr=[["Tiết",...days.map(d=>"Thứ "+d)]];let h="";
+   for(let p=1;p<=max;p++){const x=[p];h+=`<tr><th>Tiết ${p}</th>${days.map(d=>{const t=rows.find(t=>t.day===d&&t.period===p);x.push(t?`${t.subject} - ${sel.mode==="teacher"?cname(t.classId):tname(t.teacherId)} - ${t.room}`:"");
+     return t?`<td>${cell(t,{c:sel.mode!=="class",t:sel.mode!=="teacher"})}</td>`:edit&&sel.mode==="class"?`<td class="add" data-act="addTT" data-d="${d}" data-p="${p}" title="Thêm tiết"><span class="mu noprint">+</span></td>`:"<td></td>"}).join("")}</tr>`;xr.push(x)}
+   body=`<thead><tr><th style="width:62px"></th>${days.map(d=>`<th>Thứ ${d}</th>`).join("")}</tr></thead><tbody>${h}</tbody>`;}
+  exportData={name:"thoi-khoa-bieu"+(w?"-tuan-"+w:""),rows:xr};
+  const label=sel.mode==="school"?"Toàn trường":list.find(x=>x[0]===sel.key)?.[1]||"";
+  return head("Thời khóa biểu",`${label} · ${w?weekLabel(w):"Mẫu chung (áp dụng cho tuần chưa chỉnh riêng)"}`,{classFilter:sel.mode==="school"||sel.mode==="class"&&!is("hs","ph"),search:false,extra})+`<div class="card"><div class="tw"><table class="tt">${body}</table></div></div>`;
+ },
+ journal(){
+  const hasWeek=isBGH()||db.classes.some(c=>homeroomOf(c.id)),hasLesson=teacher()||is("admin");
+  if(!hasWeek)return PAGES.lessons("");
+  if(!hasLesson){sel.jt="week"}sel.jt??="week";
+  const tabs=hasLesson?selS("jt",[["week","Sổ tuần (GVCN)"],["lesson","Sổ tiết dạy (GVBM)"]],"Loại sổ"):"";
+  return sel.jt==="lesson"?PAGES.lessons(tabs):weeklyPage(tabs);
+ },
+ gradebook(){
+  if(is("hs","ph")){const s=myStudents()[0];
+   return head("Bảng điểm",`${s.name} · ${cname(s.classId)} · Xếp loại học tập: ${rank(s.id)}`)+table("bang-diem",["Môn","TX1","TX2","TX3","Giữa kỳ","Cuối kỳ","Trung bình"],SUBJECTS.map(sub=>{const g=gradeOf(s.id,sub)||{};return{id:sub,cells:[sub,g.tx1,g.tx2,g.tx3,g.gk,g.ck,r1(avg(g))]}}),{paged:false})}
+  const a=selBook();if(a){sel.sub=a.subject;return bookDetail(a)}
+  return bookList();
+ },
+ teachers(){
+  const slots=ttWeek(curWeek()),mine=id=>db.assignments.filter(a=>inTerm(a)&&a.teacherId===id);
+  return head("Quản lý và phân công giảng dạy",`${F.year} · ${F.sem} · số tiết TKB tính cho tuần hiện tại`,{add:"teachers",classFilter:false})+
+  table("giao-vien",["Mã GV","Họ và tên","Bộ môn","Chức vụ","Tài khoản","Chủ nhiệm","Lớp dạy","Tiết phân công","Tiết TKB","Trạng thái"],db.teachers.map(t=>({id:t.id,cells:[t.code,t.name,t.dept,t.position,isBGH()||t.id===me.teacherId?db.users.filter(u=>u.teacherId===t.id).map(u=>u.username).join(", "):"•••",db.classes.filter(c=>c.homeroom===t.id).map(c=>c.name).join(", "),mine(t.id).map(a=>cname(a.classId)).filter((x,i,l)=>l.indexOf(x)===i).join(", "),mine(t.id).reduce((n,a)=>n+a.periods,0),slots.filter(s=>s.teacherId===t.id).length,tag(t.active===false?"Vô hiệu":"Đang dạy",t.active===false?"er":"ok")]})),
+  {actions:r=>{const o=[];if(isBGH()||r.id===me.teacherId)o.push(btn("tProfile","Hồ sơ",{id:r.id},"pri"),btn("tkb","TKB",{id:r.id}));o.push(rowActions("teachers")(r));
+   if(isPrincipal())o.push(btn("tToggle",byId("teachers",r.id).active===false?"Kích hoạt":"Vô hiệu hóa",{id:r.id}));return o.join(" ")}});
+ },
+ notices(){
+  const q=F.q.toLowerCase();sel.nst??="";
+  const source=isBGH()?db.notices.filter(n=>sel.nst==="Đã xóa"?n.deleted:!n.deleted&&(!sel.nst||nState(n)===sel.nst)).sort((a,b)=>b.publishAt.localeCompare(a.publishAt)):myNotices();
+  const list=source.filter(n=>(n.title+n.body+n.type).toLowerCase().includes(q));
+  const extra=(isBGH()?selS("nst",[["","Tất cả"],...["Đã đăng","Đã lên lịch","Bản nháp","Đã thu hồi","Đã xóa"].map(s=>[s,s])],"Trạng thái")+btn("nNew","+ Tạo thông báo",{},"pri"):"")+btn("readAll","Đánh dấu tất cả đã đọc");
+  return head("Trung tâm thông báo",unread()+" thông báo chưa đọc",{exp:false,classFilter:false,extra})+
+  (list.map(n=>{const st=nState(n),isNew=st==="Đã đăng"&&!n.readBy.includes(me.id);return`<div class="card" style="${isNew?"border-left:4px solid var(--g)":""}"><b>${esc(n.title)}</b> <span class="tag">${esc(n.type)}</span> ${isBGH()?`<span class="tag ${st==="Đã đăng"?"ok":""}">${st}</span>`:""}<p>${esc(n.body)}</p><div class="bar"><span class="mu">${vd(n.publishAt.slice(0,10))} ${n.publishAt.slice(11)} · ${esc(n.author)} · ${esc(nTarget(n))}</span><span class="sp"></span>
+   ${isNew?btn("read","Đánh dấu đã đọc",{id:n.id}):st==="Đã đăng"?'<span class="mu">✓ Đã đọc</span>':""}
+   ${isBGH()?(n.deleted?"":btn("nEdit","Sửa",{id:n.id})+(st==="Đã đăng"||st==="Đã lên lịch"?btn("nRecall","Thu hồi",{id:n.id}):btn("nPublish","Đăng ngay",{id:n.id},"gold"))+btn("nDel","Xóa",{id:n.id},"dan"))+btn("nHist","Lịch sử",{id:n.id}):""}</div></div>`}).join("")||'<p class="mu">Không có thông báo.</p>');
+ },
+ exams(){
+  const list=myExams().filter(e=>!F.grade||e.grade==F.grade).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  const res=db.results.filter(r=>list.some(e=>e.id===r.examId)&&myStudents().some(s=>s.id===r.studentId)),paper=staff()||teacher();
+  return head("Kiểm tra và thi","Lịch, phòng thi, danh sách dự thi, đề và kết quả",{add:"exams",classFilter:false,extra:`<select data-f="grade"><option value="">Mọi khối</option>${opts([[10,"Khối 10"],[11,"Khối 11"],[12,"Khối 12"]],F.grade)}</select>`+(can("exams")?btn("imp","⬆ Tải lịch Word / Excel",{},"gold")+btn("impSample","Tải tệp mẫu"):"")})+
+  table("lich-kiem-tra",["Ngày","Thứ","Giờ","Tiết","Tên","Môn","Khối","Lớp","Phòng","Ghi chú",...(paper?["Đề"]:[]),is("hs","ph")?"Điểm":"Điểm TB"],list.map(e=>({id:e.id,cells:[vd(e.date),thu(e.date),e.time,e.period,e.name,e.subject,e.grade,e.classId?cname(e.classId):"Cả khối",e.room,e.note,...(paper?[e.paper]:[]),r1(mean(res.filter(r=>r.examId===e.id).map(x=>x.score)))||"–"]})),{actions:r=>(is("hs","ph")?"":btn("results","Dự thi & điểm",{id:r.id})+" ")+rowActions("exams")(r)})+
+  (is("hs","ph")?"":`<div class="card"><h2>Phân bố kết quả thi đã nhập</h2>${res.length?bars([["≥ 8,0",res.filter(r=>r.score>=8).length],["6,5–7,9",res.filter(r=>r.score>=6.5&&r.score<8).length],["5,0–6,4",res.filter(r=>r.score>=5&&r.score<6.5).length],["< 5,0",res.filter(r=>r.score<5).length]],res.length,String):'<p class="mu">Chưa nhập kết quả nào.</p>'}</div>`);
+ }
+});
+const thu=d=>{const n=new Date(d+"T00:00").getDay();return n?"Thứ "+(n+1):"Chủ nhật"};
+const examSeats=e=>myStudents().filter(s=>byId("classes",s.classId).grade===e.grade&&(!e.classId||s.classId===e.classId)&&(staff()||teaches(s.classId,e.subject)||homeroomOf(s.classId)));
+
+/* ---------- Hành động mới ---------- */
+const V2_ACTIONS={
+ ttEdit:d=>ttForm(d.id),ttCopy:copyForm,addTT:d=>ttForm("",{classId:sel.key,day:+d.d,period:+d.p,room:byId("classes",sel.key)?.room}),
+ ttDel:d=>{if(!can("timetable"))return;const t=byId("timetable",d.id),w=+sel.week||0;
+  confirmBox(`Xóa tiết ${t.subject} lớp ${cname(t.classId)}, Thứ ${t.day} tiết ${t.period}${w?" trong tuần "+w:" ở mẫu chung"}?`,()=>{const map=materialize(t.classId,w);db.timetable=db.timetable.filter(x=>x.id!==(map[t.id]||t.id));log(`Xóa tiết TKB ${cname(t.classId)} Thứ ${t.day} tiết ${t.period}`);toast("Đã xóa tiết học");render()})},
+ wEdit:d=>wform(d.id,+d.w),
+ wSubmit:d=>{const w=+d.w,r=wrec(d.id,w);if(!r||!wcanEdit(d.id,w))return;confirmBox(`Gửi sổ đầu bài tuần ${w} cho BGH? Sau khi gửi bạn không sửa được.`,()=>{Object.assign(r,{status:"Chờ xác nhận",submittedBy:me.name,submittedAt:now()});log(`Gửi sổ đầu bài ${cname(d.id)} tuần ${w}`);toast("Đã gửi BGH");render()},"Gửi")},
+ wConfirm:d=>{const r=wrec(d.id,+d.w);if(!isBGH()||r?.status!=="Chờ xác nhận")return;Object.assign(r,{status:"Đã xác nhận",confirmedBy:me.name,confirmedAt:now()});log(`Xác nhận sổ đầu bài ${cname(d.id)} tuần ${d.w}`);toast("Đã xác nhận");render()},
+ wReturn:d=>{const r=wrec(d.id,+d.w);if(!isBGH()||!r)return;formBox("Yêu cầu chỉnh sửa",[["feedback","Nội dung cần chỉnh sửa","area"]],{},v=>{Object.assign(r,{status:"Yêu cầu chỉnh sửa",feedback:v.feedback,confirmedBy:""});log(`Yêu cầu sửa sổ đầu bài ${cname(d.id)} tuần ${d.w}`);toast("Đã gửi yêu cầu cho GVCN")})},
+ openBook:d=>{sel.book=d.id;page=1;F.q="";render()},closeBook:()=>{sel.book="";F.q="";render()},
+ saveBook:()=>{const a=selBook();document.activeElement?.blur();setBook(a.classId,a.subject,{savedAt:now()});log("Lưu "+bookName(a));toast("Đã lưu sổ điểm");render()},
+ sendBook:()=>{const a=selBook(),b=a&&bookOf(a.classId,a.subject);if(!a||a.teacherId!==me.teacherId||b.locked)return;confirmBox("Gửi "+bookName(a)+" lên BGH xác nhận?",()=>{setBook(a.classId,a.subject,{status:"Chờ xác nhận",note:""});log("Gửi BGH: "+bookName(a));toast("Đã gửi BGH");render()},"Gửi")},
+ okBook:()=>{const a=selBook();if(!isBGH()||!a)return;setBook(a.classId,a.subject,{status:"Đã xác nhận",note:"",confirmedBy:me.name});log("Xác nhận "+bookName(a));toast("Đã xác nhận sổ");render()},
+ rejectBook:()=>{const a=selBook();if(!isBGH()||!a)return;formBox("Yêu cầu chỉnh sửa sổ điểm",[["note","Nội dung cần chỉnh sửa","area"]],{},v=>{setBook(a.classId,a.subject,{status:"Yêu cầu chỉnh sửa",note:v.note});log(`Yêu cầu sửa ${bookName(a)}: ${v.note}`);toast("Đã gửi yêu cầu"+(bookOf(a.classId,a.subject).locked?". Sổ đang khóa, hãy mở khóa để GV sửa":""))})},
+ lockBook:()=>{const a=selBook();if(!isBGH()||!a)return;const b=bookOf(a.classId,a.subject);
+  if(b.locked&&b.lockedByPrincipal&&!isPrincipal())return toast("Sổ do Hiệu trưởng khóa. Chỉ Hiệu trưởng được mở",true);
+  confirmBox(`${b.locked?"Mở khóa":"Khóa"} ${bookName(a)}?`,()=>{setBook(a.classId,a.subject,b.locked?{locked:false,lockedBy:""}:{locked:true,lockedBy:me.name,lockedByPrincipal:isPrincipal()});log(`${db.books.find(x=>x.key===bkey(a.classId,a.subject)).locked?"Khóa":"Mở khóa"} ${bookName(a)}`);toast("Đã cập nhật trạng thái khóa");render()},b.locked?"Mở khóa":"Khóa")},
+ gradeHist:()=>{const a=selBook();if(!a)return;const ids=new Set(db.students.filter(s=>s.classId===a.classId).map(s=>s.id));
+  const l=db.history.filter(h=>h.ent==="grades"&&h.subject===a.subject&&ids.has(h.id)&&(!h.year||(h.year===F.year&&h.sem===F.sem)));
+  modal(`<h2>Lịch sử sửa điểm · ${esc(a.subject)} ${esc(cname(a.classId))}</h2><div class="tw"><table><tr><th>Thời gian</th><th>Người sửa</th><th>Học sinh</th><th>Cột</th><th>Cũ</th><th>Mới</th></tr>${l.map(h=>`<tr><td>${esc(h.at)}</td><td>${esc(h.by||h.user)}</td><td>${esc(sname(h.id))}</td><td>${esc(h.field.toUpperCase())}</td><td>${esc(h.before===""?"trống":h.before)}</td><td><b>${esc(h.after===""?"trống":h.after)}</b></td></tr>`).join("")||'<tr><td colspan="6" class="mu">Chưa có chỉnh sửa.</td></tr>'}</table></div><div class="bar"><span class="sp"></span><button class="btn" data-act="close">Đóng</button></div>`)},
+ tProfile:d=>{const t=byId("teachers",d.id);if(!t||!(isBGH()||d.id===me.teacherId))return toast("Không có quyền xem",true);
+  const l=db.assignments.filter(a=>a.teacherId===t.id&&inTerm(a)),slots=ttWeek(curWeek()).filter(s=>s.teacherId===t.id),us=db.users.filter(u=>u.teacherId===t.id);
+  modal(`<h2>${esc(t.name)} · ${esc(t.code)}</h2><p>Bộ môn ${esc(t.dept)} · ${esc(t.position)} · ${esc(t.phone)}<br>Chủ nhiệm: ${esc(db.classes.filter(c=>c.homeroom===t.id).map(c=>c.name).join(", ")||"không")}<br>Tài khoản: ${us.map(u=>`${esc(u.username)} (${u.active?"hoạt động":"đã khóa"}) ${isBGH()?btn("user","Sửa",{id:u.id,t:t.id}):""}`).join(", ")||"chưa có"} ${isBGH()&&!us.length?btn("user","+ Tạo tài khoản",{id:"",t:t.id}):""}</p>
+  <h2 style="margin-top:12px">Phân công ${F.year} · ${F.sem}</h2><div class="tw"><table><tr><th>Lớp</th><th>Môn</th><th>Phân công</th><th>TKB</th><th></th></tr>${l.map(a=>`<tr><td>${esc(cname(a.classId))}</td><td>${esc(a.subject)}</td><td>${a.periods}</td><td>${slots.filter(s=>s.classId===a.classId&&s.subject===a.subject).length}</td><td>${isBGH()?btn("asg","Sửa",{t:t.id,id:a.id})+btn("asgDel","Gỡ",{id:a.id},"dan"):""}</td></tr>`).join("")||'<tr><td colspan="5" class="mu">Chưa được phân công.</td></tr>'}</table></div>
+  <div class="bar">${isBGH()&&t.active!==false?btn("asg","+ Phân công lớp",{t:t.id,id:""},"pri"):""}${btn("tkb","Xem thời khóa biểu",{id:t.id})}<span class="sp"></span><button class="btn" data-act="close">Đóng</button></div>`)},
+ asg:d=>asgForm(d.t,d.id),asgDel:d=>delAssignment(d.id),
+ tToggle:d=>{if(!isPrincipal())return toast("Chỉ Hiệu trưởng được vô hiệu hóa giáo viên",true);const t=byId("teachers",d.id),off=t.active!==false;
+  if(off&&(db.assignments.some(a=>a.teacherId===t.id&&inTerm(a))||db.classes.some(c=>c.homeroom===t.id)))return toast("Hãy gỡ phân công và đổi GVCN trước khi vô hiệu hóa",true);
+  confirmBox(`${off?"Vô hiệu hóa":"Kích hoạt lại"} giáo viên ${t.name} và tài khoản liên kết?`,()=>{t.active=!off;db.users.filter(u=>u.teacherId===t.id).forEach(u=>u.active=!off);log(`${off?"Vô hiệu hóa":"Kích hoạt"} giáo viên ${t.name}`);toast("Đã cập nhật");render()},off?"Vô hiệu hóa":"Kích hoạt")},
+ nNew:()=>noticeForm(""),nEdit:d=>noticeForm(d.id),
+ nPublish:d=>{const n=byId("notices",d.id);if(!can("notices"))return;Object.assign(n,{status:"published",publishAt:nowLocal(),date:today(),readBy:[]});nEvent(n,"Đăng");toast("Đã đăng");render()},
+ nRecall:d=>{const n=byId("notices",d.id);if(!can("notices"))return;confirmBox("Thu hồi thông báo? Người nhận sẽ không còn thấy.",()=>{n.status="recalled";nEvent(n,"Thu hồi");toast("Đã thu hồi");render()},"Thu hồi")},
+ nDel:d=>{const n=byId("notices",d.id);if(!can("notices"))return;confirmBox("Xóa thông báo? Nội dung vẫn được lưu trong lịch sử.",()=>{n.deleted=true;nEvent(n,"Xóa");toast("Đã xóa");render()})},
+ nHist:d=>{const n=byId("notices",d.id);if(!isBGH())return;const old=db.history.filter(h=>h.ent==="notices"&&h.id===n.id);
+  modal(`<h2>Lịch sử: ${esc(n.title)}</h2>${n.events.map(e=>`<p><b>${esc(e.action)}</b> <span class="mu">${esc(e.at)} · ${esc(e.user)}</span></p>`).join("")||'<p class="mu">Chưa có thao tác.</p>'}${old.length?"<h2>Nội dung trước khi sửa</h2>"+old.map(h=>`<p><span class="mu">${esc(h.at)}</span><br><b>${esc(h.before.title)}</b><br>${esc(h.before.body)}</p>`).join(""):""}<div class="bar"><span class="sp"></span><button class="btn" data-act="close">Đóng</button></div>`)}
+};
+/* Thông báo đã lên lịch tự hiện khi đến giờ */
+let liveCount=0;
+setInterval(()=>{if(!me||$("#modal").innerHTML||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName))return;const n=db.notices.filter(n=>nState(n)==="Đã đăng").length;if(n!==liveCount){liveCount=n;render()}},20000);
+/* ---------- ĐỌC TỆP WORD / EXCEL (không cần thư viện ngoài) ---------- */
+const MAX_FILE=5*1024*1024;
+async function unzip(buf){
+ const d=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw Error("Tệp bị hỏng hoặc không đúng định dạng");
+ const out={};let p=d.getUint32(e+16,true),total=0;
+ for(let i=d.getUint16(e+10,true);i>0;i--){
+  const method=d.getUint16(p+10,true),size=d.getUint32(p+20,true),real=d.getUint32(p+24,true),nl=d.getUint16(p+28,true),lo=d.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+d.getUint16(p+30,true)+d.getUint16(p+32,true);
+  if(!/^(word\/document\.xml|xl\/(workbook\.xml|sharedStrings\.xml|styles\.xml|worksheets\/sheet\d+\.xml))$/.test(name))continue;
+  if((total+=real)>30e6)throw Error("Nội dung tệp quá lớn");
+  const start=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true),raw=u.slice(start,start+size);
+  out[name]=method===0?new TextDecoder().decode(raw):await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+ }
+ return out;
+}
+const xml=s=>new DOMParser().parseFromString(s,"application/xml");
+const els=(n,tag)=>[...n.getElementsByTagNameNS("*",tag)];
+const kids=(n,tag)=>[...n.children].filter(c=>c.localName===tag);
+const attr=(n,a)=>[...n.attributes].find(x=>x.localName===a)?.value;
+
+async function readDocx(buf){
+ const doc=(await unzip(buf))["word/document.xml"];if(!doc)throw Error("Không tìm thấy nội dung Word trong tệp");
+ return els(xml(doc),"tbl").map(tbl=>{const rows=[];
+  kids(tbl,"tr").forEach(tr=>{const row=[];
+   kids(tr,"tc").forEach(tc=>{const span=+(els(tc,"gridSpan")[0]&&attr(els(tc,"gridSpan")[0],"val"))||1,vm=els(tc,"vMerge")[0];
+    let text=els(tc,"p").map(p=>els(p,"t").map(t=>t.textContent).join("")).join(" ").trim();
+    if(vm&&attr(vm,"val")!=="restart")text=rows.at(-1)?.[row.length]??"";       // ô gộp dọc
+    for(let i=0;i<span;i++)row.push(text)});
+   rows.push(row)});
+  return rows});
+}
+function fillMerge(rows,r1_,c1,r2,c2){const v=rows[r1_]?.[c1]??"";for(let r=r1_;r<=r2&&r<2000;r++){rows[r]??=[];for(let c=c1;c<=c2&&c<50;c++)rows[r][c]=v}}
+const colNo=ref=>[...ref.match(/^[A-Z]+/)[0]].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)-1;
+async function readXlsx(buf){
+ const z=await unzip(buf);if(!z["xl/workbook.xml"])throw Error("Đây không phải tệp Excel hợp lệ");
+ const shared=z["xl/sharedStrings.xml"]?els(xml(z["xl/sharedStrings.xml"]),"si").map(si=>els(si,"t").filter(t=>t.parentNode.localName!=="rPh").map(t=>t.textContent).join("")):[];
+ return Object.keys(z).filter(k=>/sheet\d+\.xml$/.test(k)).sort().map(k=>{const x=xml(z[k]),rows=[];
+  els(x,"c").forEach(c=>{const ref=attr(c,"r");const type=attr(c,"t");let v;
+   if(type==="inlineStr")v=els(c,"t").map(t=>t.textContent).join("");else{const raw=kids(c,"v")[0]?.textContent;if(raw==null)return;v=type==="s"?shared[+raw]:type==="str"||type==="e"?raw:Number(raw)}
+   const r=ref?+ref.match(/\d+$/)[0]-1:rows.length,col=ref?colNo(ref):(rows[r]?.length||0);if(r<2000&&col<50)(rows[r]??=[])[col]=v});
+  els(x,"mergeCell").forEach(m=>{const[a,b]=attr(m,"ref").split(":");fillMerge(rows,+a.match(/\d+$/)[0]-1,colNo(a),+b.match(/\d+$/)[0]-1,colNo(b))});
+  return Array.from(rows,r=>Array.from(r||[],v=>v??""))});
+}
+/* .xls (BIFF8 trong OLE2) */
+function readXls(buf){
+ const d=new DataView(buf),u=new Uint8Array(buf);
+ if(u.length<512||d.getUint32(0,true)!==0xE011CFD0)throw Error("Đây không phải tệp .xls hợp lệ");
+ const SS=1<<d.getUint16(30,true),sec=n=>u.subarray((n+1)*SS,(n+2)*SS),u32=(a,o)=>new DataView(a.buffer,a.byteOffset+o,4).getUint32(0,true);
+ const difat=[];for(let i=0;i<109;i++){const s=d.getUint32(76+i*4,true);if(s<0xFFFFFFFA)difat.push(s)}
+ for(let s=d.getUint32(68,true),n=0;s<0xFFFFFFFA&&n<200;n++){const x=sec(s);for(let i=0;i<SS/4-1;i++){const v=u32(x,i*4);if(v<0xFFFFFFFA)difat.push(v)}s=u32(x,SS-4)}
+ const fat=[];difat.forEach(s=>{const x=sec(s);for(let i=0;i<x.length/4;i++)fat.push(u32(x,i*4))});
+ const join=a=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;a.forEach(x=>{o.set(x,p);p+=x.length});return o};
+ const chain=s=>{const a=[];while(s<0xFFFFFFFA&&a.length<=fat.length){a.push(sec(s));s=fat[s]}return join(a)};
+ const dir=chain(d.getUint32(48,true));let root,book;
+ for(let o=0;o+128<=dir.length;o+=128){const len=dir[o+64]|dir[o+65]<<8;if(len<2)continue;const name=new TextDecoder("utf-16le").decode(dir.subarray(o,o+len-2));const e={start:u32(dir,o+116),size:u32(dir,o+120)};if(dir[o+66]===5)root=e;if(name==="Workbook"||name==="Book")book=e}
+ if(!book)throw Error("Không tìm thấy dữ liệu Excel trong tệp .xls");
+ let data;
+ if(book.size<d.getUint32(56,true)){const mini=chain(root.start),mf=chain(d.getUint32(60,true)),a=[];for(let s=book.start;s<0xFFFFFFFA&&a.length<70000;s=u32(mf,s*4))a.push(mini.subarray(s*64,s*64+64));data=join(a)}
+ else data=chain(book.start);
+ data=data.subarray(0,book.size);
+ const recs=[];for(let p=0;p+4<=data.length;){const id=data[p]|data[p+1]<<8,len=data[p+2]|data[p+3]<<8;recs.push({id,at:p,b:data.subarray(p+4,p+4+len)});p+=4+len}
+ const g16=(b,o)=>b[o]|b[o+1]<<8,g32=(b,o)=>u32(b,o);
+ if(recs[0]?.id!==0x809||g16(recs[0].b,0)!==0x600)throw Error("Định dạng .xls quá cũ. Hãy lưu lại thành .xlsx");
+ if(recs.some(r=>r.id===0x2F))throw Error("Tệp .xls có mật khẩu, không đọc được");
+ const sst=[],sheets=[];
+ recs.forEach((r,i)=>{
+  if(r.id===0x85&&r.b[5]===0)sheets.push(g32(r.b,0));
+  if(r.id!==0xFC)return;                                   // bảng chuỗi dùng chung, có thể nối qua CONTINUE
+  const parts=[r.b];for(let k=i+1;recs[k]?.id===0x3C;k++)parts.push(recs[k].b);
+  let pi=0,o=8;const next=()=>{if(o>=parts[pi].length){pi++;o=0}return parts[pi][o++]},n16=()=>next()|next()<<8,n32=()=>(n16()|n16()<<16)>>>0;
+  for(let s=g32(r.b,4);s>0;s--){let len=n16(),flag=next(),runs=flag&8?n16():0,ext=flag&4?n32():0,wide=flag&1,text="";
+   while(len-->0){if(o>=parts[pi].length){pi++;o=0;wide=parts[pi][o++]&1}text+=String.fromCharCode(wide?n16():next())}
+   for(let k=runs*4+ext;k>0;k--)next();sst.push(text)}
+ });
+ const rk=v=>{let n;if(v&2)n=v>>2;else{const x=new DataView(new ArrayBuffer(8));x.setInt32(4,v&~3,true);n=x.getFloat64(0,true)}return v&1?n/100:n};
+ const str=(b,o)=>{const len=g16(b,o),wide=b[o+2]&1;return new TextDecoder(wide?"utf-16le":"latin1").decode(b.subarray(o+3,o+3+len*(wide?2:1)))};
+ return sheets.map(start=>{const rows=[],merges=[];let i=recs.findIndex(r=>r.at===start),last=null;
+  const put=(r,c,v)=>{if(r<2000&&c<50)(rows[r]??=[])[c]=v};
+  for(;i>=0&&i<recs.length&&recs[i].id!==0x0A;i++){const{id,b}=recs[i];
+   if(id===0xFD)put(g16(b,0),g16(b,2),sst[g32(b,6)]);
+   else if(id===0x204)put(g16(b,0),g16(b,2),str(b,6));
+   else if(id===0x203)put(g16(b,0),g16(b,2),new DataView(b.buffer,b.byteOffset+6,8).getFloat64(0,true));
+   else if(id===0x27E)put(g16(b,0),g16(b,2),rk(g32(b,6)));
+   else if(id===0xBD)for(let k=0;4+k*6+6<=b.length-2;k++)put(g16(b,0),g16(b,2)+k,rk(g32(b,4+k*6+2)));
+   else if(id===0x06){if(b[12]===0xFF&&b[13]===0xFF){last=[g16(b,0),g16(b,2)]}else put(g16(b,0),g16(b,2),new DataView(b.buffer,b.byteOffset+6,8).getFloat64(0,true))}
+   else if(id===0x207&&last){put(...last,str(b,0));last=null}
+   else if(id===0xE5)for(let k=0;k<g16(b,0);k++)merges.push([0,4,2,6].map(x=>g16(b,2+k*8+(x===4?4:x===2?2:x===6?6:0))));
+  }
+  merges.forEach(([r1_,c1,r2,c2])=>fillMerge(rows,r1_,c1,r2,c2));
+  return Array.from(rows,r=>Array.from(r||[],v=>v??""));
+ });
+}
+
+/* ---------- Nhận diện cột và dữ liệu ---------- */
+const fold=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/\s+/g," ").trim();
+const COLS={date:/^ngay( (kiem tra|thi))?\b/,thu:/^thu\b/,grade:/^khoi\b/,cls:/^lop\b/,subject:/^mon\b/,time:/^(thoi gian|gio)\b/,period:/^tiet\b/,room:/^phong\b/,note:/^ghi chu\b/};
+const serialDate=n=>new Date(Date.UTC(1899,11,30)+Math.floor(n)*864e5).toISOString().slice(0,10);
+function parseDate(v){
+ if(typeof v==="number")return v>30000&&v<80000?serialDate(v):"";
+ const s=String(v).trim();let y,m,d,x;
+ if(x=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))[,y,m,d]=x;else if(x=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))[,d,m,y]=x;else return"";
+ const t=new Date(+y,+m-1,+d);return t.getMonth()===m-1&&t.getDate()===+d?iso(t):"";
+}
+const parseTime=v=>{if(typeof v==="number"&&v>=0&&v<1){const m=Math.round(v*1440);return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}return String(v).trim()};
+function extract(tables){
+ const out=[];let found=false;
+ for(const rows of tables){
+  let h=-1,map={};
+  for(let i=0;i<Math.min(rows.length,30)&&h<0;i++){const m={};rows[i].forEach((c,j)=>{const t=fold(c);for(const k in COLS)if(!(k in m)&&COLS[k].test(t)){m[k]=j;break}});
+   if("date"in m&&"subject"in m&&("grade"in m||"cls"in m)){h=i;map=m}}
+  if(h<0)continue;found=true;
+  for(const r of rows.slice(h+1)){
+   const get=k=>k in map?(r[map[k]]??""):"",subject=String(get("subject")).trim(),rawDate=get("date");
+   if(!subject&&rawDate==="")continue;
+   if(!subject&&!String(get("grade")).trim()&&!String(get("cls")).trim())continue;
+   const clsText=String(get("cls")).trim(),gradeText=String(get("grade")).match(/\d+/)?.[0]||"";
+   const names=clsText?clsText.split(/[,;+]/).map(x=>x.trim()).filter(Boolean):[""];
+   for(const name of names){
+    const c=db.classes.find(c=>fold(c.name)===fold(name));
+    out.push({date:parseDate(rawDate),rawDate:String(rawDate),thu:String(get("thu")).trim(),grade:gradeText||(c?String(c.grade):""),cls:c?c.name:name,
+     subject:SUBJECTS.find(s=>fold(s)===fold(subject))||subject,time:parseTime(get("time")),period:String(get("period")).trim(),room:String(get("room")).trim(),note:String(get("note")).trim()});
+    if(out.length>500)throw Error("Tệp có quá 500 dòng lịch");
+   }
+  }
+ }
+ if(!found)throw Error("Không nhận diện được cấu trúc. Bảng cần dòng tiêu đề có: Ngày, Môn, và Khối hoặc Lớp (tải “tệp mẫu” để xem).");
+ if(!out.length)throw Error("Có dòng tiêu đề nhưng không có dữ liệu lịch kiểm tra bên dưới.");
+ return out;
+}
+function rowIssues(r){
+ const e=[],w=[];if(!r.date)e.push(r.rawDate?`Ngày “${r.rawDate}” không hợp lệ`:"Thiếu ngày");
+ if(!r.subject)e.push("Thiếu môn");
+ const c=db.classes.find(c=>fold(c.name)===fold(r.cls));
+ if(r.cls&&!c)e.push("Lớp không tồn tại");
+ if(!["10","11","12"].includes(String(r.grade)))e.push("Thiếu hoặc sai khối");else if(c&&c.grade!=r.grade)e.push("Lớp không thuộc khối");
+ if(r.date){const[y1,y2]=imp.year.split("-");if(r.date<y1+"-08-01"||r.date>y2+"-07-31")e.push("Ngày ngoài năm học đã chọn");
+  const n=fold(r.thu).replace("thu","").trim(),words={hai:2,ba:3,tu:4,nam:5,sau:6,bay:7},d=new Date(r.date+"T00:00").getDay()+1;
+  if(n&&(+n||words[n])&&(+n||words[n])!==d)w.push(`Tệp ghi “${r.thu}” nhưng ngày này là ${thu(r.date)}`)}
+ if(db.exams.some(x=>x.year===imp.year&&x.sem===imp.sem&&x.date===r.date&&x.grade==r.grade&&fold(x.subject)===fold(r.subject)&&(x.classId||"")===(c?.id||"")))w.push("Trùng lịch đã có, sẽ cập nhật lịch cũ");
+ return{e,w};
+}
+let imp=null;
+function importStart(){
+ if(!can("exams"))return toast("Chỉ BGH được cập nhật lịch kiểm tra",true);
+ modal(`<h2>Tải lịch kiểm tra từ Word / Excel</h2><form id="mf"><label class="f"><span>Năm học</span><select name="year">${opts(db.years,F.year)}</select></label><label class="f"><span>Học kỳ</span><select name="sem">${opts(["HK1","HK2"],F.sem)}</select></label><label class="f"><span>Tệp .docx, .xlsx hoặc .xls (tối đa 5 MB)</span><input type="file" name="file" accept=".docx,.xlsx,.xls" required></label><div class="bar"><span class="sp"></span><button type="button" class="btn" data-act="close">Hủy</button><button class="btn pri">Đọc tệp</button></div></form>`);
+ $("#mf").onsubmit=async e=>{e.preventDefault();const f=e.target.file.files[0],year=e.target.year.value,sem=e.target.sem.value,b=e.target.querySelector(".pri");b.disabled=true;b.textContent="Đang phân tích…";
+  try{if(f.size>MAX_FILE)throw Error("Tệp lớn hơn 5 MB");const ext=f.name.split(".").pop().toLowerCase(),buf=await f.arrayBuffer();
+   const tables=ext==="docx"?await readDocx(buf):ext==="xlsx"?await readXlsx(buf):ext==="xls"?readXls(buf):null;
+   if(!tables)throw Error("Chỉ nhận tệp .docx, .xlsx, .xls");
+   if(!tables.length)throw Error("Tệp Word không có bảng nào để đọc");
+   imp={year,sem,file:f.name,rows:extract(tables)};preview()}
+  catch(err){toast(err instanceof RangeError||err instanceof TypeError?"Không đọc được tệp: tệp hỏng hoặc không đúng định dạng":err.message,true);b.disabled=false;b.textContent="Đọc tệp"}};
+}
+function preview(){
+ const H=[["date","Ngày","date"],["grade","Khối"],["cls","Lớp"],["subject","Môn"],["time","Thời gian"],["period","Tiết"],["room","Phòng"],["note","Ghi chú"]];
+ modal(`<h2>Xem trước · ${esc(imp.file)}</h2><p class="mu">${imp.year} · ${imp.sem}. Chưa công bố. Kiểm tra, sửa rồi bấm xác nhận.</p><div class="tw"><table><thead><tr>${H.map(h=>`<th>${h[1]}</th>`).join("")}<th>Thứ</th><th>Kiểm tra</th><th></th></tr></thead><tbody>${imp.rows.map((r,i)=>`<tr>${H.map(([k,l,t])=>`<td><input data-imp="${k}" data-i="${i}" type="${t||"text"}" value="${esc(r[k])}" aria-label="${l}" style="width:${t?140:k==="subject"||k==="note"?110:65}px"></td>`).join("")}<td id="ithu${i}"></td><td id="iss${i}" style="min-width:150px"></td><td>${btn("impDel","✕",{i},"dan")}</td></tr>`).join("")}</tbody></table></div><div class="bar"><span id="isum" class="mu"></span><span class="sp"></span><button class="btn" data-act="close">Hủy</button><button class="btn pri" id="iok" data-act="impOk">Xác nhận cập nhật</button></div>`);
+ $("#modal .box").style.width="1100px";checkPreview();
+}
+function checkPreview(){
+ let bad=0;imp.rows.forEach((r,i)=>{const{e,w}=rowIssues(r);if(e.length)bad++;$("#ithu"+i).textContent=r.date?thu(r.date):"";$("#iss"+i).innerHTML=[...e.map(x=>`<span style="color:var(--er)">✕ ${esc(x)}</span>`),...w.map(x=>`<span class="mu">⚠ ${esc(x)}</span>`)].join("<br>")||'<span style="color:var(--ok)">✓</span>'});
+ $("#isum").textContent=`${imp.rows.length} dòng · ${bad} dòng lỗi`;$("#iok").disabled=bad>0||!imp.rows.length;
+}
+Object.assign(V2_ACTIONS,{
+ imp:importStart,
+ impDel:d=>{imp.rows.splice(+d.i,1);preview()},
+ impOk:()=>{if(!can("exams")||!imp||imp.rows.some(r=>rowIssues(r).e.length))return;let added=0,updated=0;
+  imp.rows.forEach(r=>{const c=db.classes.find(c=>fold(c.name)===fold(r.cls)),v={year:imp.year,sem:imp.sem,date:r.date,grade:+r.grade,classId:c?.id||"",subject:r.subject,time:r.time,period:r.period,room:r.room,note:r.note};
+   const old=db.exams.find(x=>x.year===v.year&&x.sem===v.sem&&x.date===v.date&&x.grade===v.grade&&fold(x.subject)===fold(v.subject)&&(x.classId||"")===v.classId);
+   if(old){db.history.unshift({at:now(),user:me.username,ent:"exams",id:old.id,before:{...old},after:v});Object.assign(old,v);updated++}
+   else{db.exams.push({id:uid(),name:`Kiểm tra ${r.subject} ${c?c.name:"khối "+r.grade}`,type:"Kiểm tra định kỳ",paper:"",...v});added++}});
+  const aud=[...new Set(imp.rows.map(r=>r.grade))];
+  aud.forEach(g=>db.notices.push({id:uid(),title:`Lịch kiểm tra khối ${g} đã cập nhật`,body:`Xem chi tiết tại mục Kiểm tra (${imp.year}, ${imp.sem}).`,type:"Lịch kiểm tra",audience:["gv","gvcn","hs","ph"],grade:String(g),classId:"",date:today(),publishAt:nowLocal(),status:"published",author:me.title||me.name,authorId:me.id,readBy:[],events:[{at:now(),user:me.username,action:"Đăng"}]}));
+  log(`Cập nhật lịch kiểm tra từ ${imp.file}: thêm ${added}, sửa ${updated}`);F.year=imp.year;F.sem=imp.sem;F.grade="";imp=null;closeModal();toast(`Đã công bố: thêm ${added}, cập nhật ${updated}`);render()},
+ impSample:()=>xlsx("mau-lich-kiem-tra",[["Ngày","Thứ","Khối","Lớp","Môn","Thời gian","Tiết","Phòng","Ghi chú"],["04/01/2027","Hai","10","10A1","Toán","07:30","1-2","P.201","Ví dụ - hãy sửa hoặc xóa"]])
+});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.imp&&imp){imp.rows[+d.i][d.imp]=e.target.value.trim();if(d.imp==="date")imp.rows[+d.i].thu="";checkPreview()}});
+
+/* ========== KHUNG, ĐĂNG NHẬP, PHIÊN ========== */
+const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" role="img" aria-label="Logo NTCIS"><rect width="48" height="48" rx="12" fill="#f2b705"/><path d="M8 17c6-3 11-2 16 2 5-4 10-5 16-2v19c-6-2-11-1-16 3-5-4-10-5-16-3z" fill="#3d1761"/><path d="M24 19v20" stroke="#f2b705" stroke-width="2"/><circle cx="24" cy="9" r="3.5" fill="#3d1761"/><path d="M14 9h7M27 9h7" stroke="#3d1761" stroke-width="2"/><circle cx="12" cy="9" r="2" fill="#3d1761"/><circle cx="36" cy="9" r="2" fill="#3d1761"/></svg>`;
+function render(){
+ if(!me)return renderLogin();
+ if(!allowed(view))view="dashboard";
+ const q=document.activeElement?.id==="q"?document.activeElement.selectionStart:null;
+ $("#root").innerHTML=`<div class="app"><aside><div class="brand">${LOGO(34)}<div>NTCIS System<small>Connecting Knowledge – Building the Future.</small></div></div><nav class="nav">${NAV.filter(n=>allowed(n[0])).map(([k,i,l])=>`<a href="#${k}" class="${k===view?"on":""}" title="${l}"><i>${i}</i><span>${l}</span></a>`).join("")}</nav></aside><div class="scrim" data-act="menu"></div><main>
+ <header><button class="btn" data-act="menu" aria-label="Thu gọn menu">☰</button><div class="search"><input id="gs" placeholder="Tìm toàn hệ thống…" autocomplete="off" aria-label="Tìm toàn hệ thống"><div id="gsr"></div></div>
+ <select data-f="year" aria-label="Năm học">${db.years.map(y=>`<option ${y===F.year?"selected":""}>${y}</option>`).join("")}</select><select data-f="sem" aria-label="Học kỳ">${["HK1","HK2"].map(y=>`<option ${y===F.sem?"selected":""}>${y}</option>`).join("")}</select><span class="sp"></span>
+ <button class="btn" data-act="go" data-v="notices" aria-label="Thông báo">🔔${unread()?` <span class="badge">${unread()}</span>`:""}</button><button class="btn" data-act="theme" aria-label="Đổi giao diện sáng tối">◐</button><button class="btn" data-act="pw" title="Đổi mật khẩu">👤 <span class="hide-s">${esc(me.name)}</span></button><button class="btn" data-act="logout">Thoát</button></header>
+ <div class="page">${PAGES[view]()}</div></main></div>`;
+ if(q!=null){const e=$("#q");e?.focus();e?.setSelectionRange(q,q)}
+}
+function renderLogin(){
+ $("#root").innerHTML=`<div class="login"><div class="hero">${LOGO(68)}<h1>NTCIS System</h1><p>“Connecting Knowledge – Building the Future.”</p><br><div>Nguyen Trai Comprehensive Information System<br>Hệ thống quản lý và điều hành trường học thông minh</div></div>
+ <div class="form"><form id="login"><h1>Đăng nhập</h1><p class="mu">Phiên bản 2.0 · bản demo, dữ liệu minh họa</p><br><label class="f"><span>Tên đăng nhập</span><input name="u" autocomplete="username" required></label><label class="f"><span>Mật khẩu</span><input name="p" type="password" autocomplete="current-password" required></label><button class="btn pri" style="width:100%">Đăng nhập</button>
+ <p class="mu" style="margin-top:14px">Tài khoản demo (mật khẩu <b>${DEMO_PW}</b>):</p><div class="demo">${[["admin","admin"],["bgh","ht"],["hieupho","hp"],["giaovien","gv"],["gvcn","gvcn"],["hocsinh","hs"],["phuhuynh","ph"]].map(([u,r])=>`<button type="button" class="btn sm" data-act="fill" data-v="${u}">${ROLES[r]||{ht:"Hiệu trưởng",hp:"Hiệu phó"}[r]}</button>`).join("")}</div></form></div></div>`;
+ $("#login").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),name=fd.get("u").trim().toLowerCase(),b=e.target.querySelector(".pri");
+  const fail=JSON.parse(ls.get(KEY+"-fail")||"{}"),f=fail[name]||{n:0,until:0};
+  if(f.until>Date.now())return toast("Tài khoản tạm khóa do nhập sai nhiều lần. Thử lại sau ít phút.",true);
+  b.disabled=true;b.textContent="Đang kiểm tra…";
+  try{const u=db.users.find(u=>u.username===name&&u.active);
+   if(!u||await hashPw(fd.get("p"),u.salt)!==u.hash){f.n++;if(f.n>=5){f.until=Date.now()+5*60e3;f.n=0}fail[name]=f;ls.set(KEY+"-fail",JSON.stringify(fail));log("Đăng nhập thất bại: "+name.slice(0,30));throw Error("Sai tên đăng nhập hoặc mật khẩu")}
+   delete fail[name];ls.set(KEY+"-fail",JSON.stringify(fail));me=u;touch();view="dashboard";location.hash=view;F={...F,grade:"",classId:"",q:""};sel={};log("Đăng nhập");render()}
+  catch(err){toast(err.message,true);b.disabled=false;b.textContent="Đăng nhập"}};
+}
+const IDLE=30*60e3;let lastTouch=0;
+function touch(){if(me){lastTouch=Date.now();try{sessionStorage.setItem(KEY+"-s",JSON.stringify({id:me.id,at:lastTouch}))}catch{}}}
+function logout(msg){if(me)log("Đăng xuất");me=null;closeModal();try{sessionStorage.removeItem(KEY+"-s")}catch{}location.hash="";render();if(msg)toast(msg,true)}
+setInterval(()=>{if(me&&Date.now()-lastTouch>IDLE)logout("Phiên đăng nhập đã hết hạn sau 30 phút không thao tác")},15000);
+["click","keydown"].forEach(ev=>addEventListener(ev,()=>{if(me&&Date.now()-lastTouch>IDLE)return logout("Phiên đăng nhập đã hết hạn");touch()},true));
+
+/* ========== HÀNH ĐỘNG ========== */
+function go(v,keepQ){if(!allowed(v))return toast("Bạn không có quyền truy cập trang này",true);view=v;page=1;if(!keepQ)F.q="";$(".app")?.classList.remove("open");
+ const p=$(".page");if(p)p.innerHTML='<div class="spin" role="status" aria-label="Đang tải"></div>';location.hash=v;setTimeout(render,120)}
+const A={
+ close:closeModal,print:()=>{log("In / xuất PDF: "+view);print()},
+ excel:()=>exportData?xlsx(exportData.name,exportData.rows):toast("Không có dữ liệu để xuất",true),
+ page:d=>{page=+d.v;render()},go:d=>go(d.v),
+ menu:()=>{const a=$(".app");a.classList.toggle(innerWidth<=820?"open":"mini")},
+ theme:()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;ls.set(KEY+"-theme",t)},
+ logout:()=>logout(),
+ fill:d=>{const f=$("#login");f.u.value=d.v;f.p.value=DEMO_PW;f.requestSubmit()},
+ edit:d=>editRow(d.e,d.id),del:d=>delRow(d.e,d.id),
+ confirmJ:d=>{if(!is("admin","bgh"))return;const j=byId("journal",d.id);j.status="Đã xác nhận";j.confirmedBy=me.name;log(`Xác nhận sổ đầu bài ${cname(j.classId)} ${vd(j.date)} tiết ${j.period}`);toast("Đã xác nhận");render()},
+ read:d=>{byId("notices",d.id).readBy.push(me.id);save();render()},
+ readAll:()=>{myNotices().forEach(n=>{if(!n.readBy.includes(me.id))n.readBy.push(me.id)});save();toast("Đã đánh dấu tất cả là đã đọc");render()},
+ tkb:d=>{closeModal();sel.mode="teacher";sel.key=d.id;go("timetable")},
+ roster:d=>{if(!myClassIds().includes(d.id))return;F.classId=d.id;F.grade="";go("students")},
+ profile:d=>{const s=myStudents().find(x=>x.id===d.id);if(!s)return toast("Không có quyền xem",true);const full=staff()||is("hs","ph")||homeroomOf(s.classId),a=attStats(s.id);
+  const subs=SUBJECTS.filter(x=>full||teaches(s.classId,x));
+  modal(`<h2>${esc(s.name)} · ${esc(s.code)}</h2><p>Lớp ${esc(cname(s.classId))} · sinh ${vd(s.dob)} · ${esc(s.status)}<br>${full?`Phụ huynh: ${esc(s.parent)} · ${esc(s.parentPhone)}<br>Học lực: ${rank(s.id)} · `:""}Rèn luyện: ${esc(s.conduct)}<br>Chuyên cần: ${pct(a.rate)} (phép ${a.P}, không phép ${a.KP}, muộn ${a.M})<br>Lịch sử chuyển lớp: ${esc(s.transfers||"Không có")}</p><h2 style="margin-top:12px">Kết quả ${F.sem}</h2>${bars(subs.map(x=>[x,avg(gradeOf(s.id,x))]),10)}<div class="bar"><span class="sp"></span><button class="btn" data-act="close">Đóng</button></div>`)},
+ attAll:()=>{if(!can("attendance",{classId:sel.cid}))return;db.attendance.push({id:uid(),year:F.year,sem:F.sem,date:sel.date,classId:sel.cid,marks:{}});log(`Điểm danh ${cname(sel.cid)} ${vd(sel.date)}`);toast("Đã lưu điểm danh");render()},
+ results:d=>{const e=byId("exams",d.id);const sts=examSeats(e);
+  modal(`<h2>${esc(e.name)} · ${esc(e.room)}</h2><p class="mu">${sts.length} học sinh dự thi. Điểm tự lưu khi rời ô.</p><div class="tw"><table><tr><th>Mã</th><th>Họ tên</th><th>Lớp</th><th>Điểm</th></tr>${sts.map(s=>{const v=db.results.find(r=>r.examId===e.id&&r.studentId===s.id)?.score??"";return`<tr><td>${s.code}</td><td>${esc(s.name)}</td><td>${esc(cname(s.classId))}</td><td>${can("results",{examId:e.id,studentId:s.id})?`<input class="score" type="number" min="0" max="10" step="0.1" value="${v}" data-res="${s.id}" data-ex="${e.id}">`:v}</td></tr>`}).join("")}</table></div><div class="bar">${btn("examList","Xuất danh sách Excel",{id:e.id})}<span class="sp"></span><button class="btn" data-act="closeR">Đóng</button></div>`)},
+ closeR:()=>{closeModal();render()},
+ examList:d=>{const e=byId("exams",d.id);xlsx("danh-sach-du-thi",[["Mã HS","Họ tên","Lớp","Phòng","Điểm"],...examSeats(e).map(s=>[s.code,s.name,cname(s.classId),e.room,db.results.find(r=>r.examId===e.id&&r.studentId===s.id)?.score??""])])},
+ user:d=>{const old=d.id?byId("users",d.id):null;
+  if(!is("admin")&&!(is("bgh")&&d.t&&(!old||["gv","gvcn"].includes(old.role))))return toast("Không có quyền quản lý tài khoản này",true);
+  formBox(old?"Sửa tài khoản":"Tạo tài khoản",[["username","Tên đăng nhập"],["name","Họ tên"],["role","Vai trò","select",Object.entries(ROLES).filter(r=>is("admin")||["gv","gvcn"].includes(r[0]))],["title","Chức danh (chỉ cho BGH)","select",[["","—"],"Hiệu trưởng","Hiệu phó"],1],["teacherId","Liên kết giáo viên (vai trò GV)","select",[["","—"],...tOpts()],1],["studentId","Liên kết học sinh (vai trò HS/PH)","select",[["","—"],...db.students.map(s=>[s.id,s.code+" "+s.name])],1],["active","Trạng thái","select",[["1","Hoạt động"],["0","Khóa"]]],["password",old?"Mật khẩu mới (bỏ trống nếu giữ nguyên)":"Mật khẩu (từ 8 ký tự, có chữ và số)","password",null,old?1:0]],old?{...old,active:old.active?"1":"0",password:""}:{active:"1",teacherId:d.t||"",role:d.t?"gv":"admin"},v=>{
+   if(!is("admin")&&(!["gv","gvcn"].includes(v.role)||v.teacherId!==d.t))throw Error("BGH chỉ quản lý tài khoản giáo viên đang chọn");
+   if(v.role==="bgh"&&!v.title)throw Error("Chọn chức danh Hiệu trưởng hoặc Hiệu phó");
+   if(v.role!=="bgh")v.title="";
+   v.username=v.username.toLowerCase();v.active=v.active==="1";
+   if(!/^[a-z0-9._]{3,30}$/.test(v.username))throw Error("Tên đăng nhập: 3–30 ký tự a-z, 0-9, . _");
+   if(db.users.some(u=>u.username===v.username&&u.id!==d.id))throw Error("Tên đăng nhập đã tồn tại");
+   if(["gv","gvcn"].includes(v.role)&&!v.teacherId)throw Error("Hãy chọn giáo viên liên kết");
+   if(["hs","ph"].includes(v.role)&&!v.studentId)throw Error("Hãy chọn học sinh liên kết");
+   if(old&&old.id===me.id&&(v.role!=="admin"||!v.active))throw Error("Không thể tự khóa hoặc hạ quyền chính mình");
+   const pw=v.password;delete v.password;if(pw&&!strong(pw))throw Error("Mật khẩu từ 8 ký tự, gồm chữ và số");
+   (async()=>{const u=old||{id:uid()};Object.assign(u,v);if(pw){u.salt=uid();u.hash=await hashPw(pw,u.salt)}if(!old)db.users.push(u);log(`${old?"Sửa":"Tạo"} tài khoản ${u.username} (${ROLES[u.role]})`);toast("Đã lưu tài khoản");render()})().catch(e=>toast(e.message,true));
+  })},
+ delUser:d=>{if(!is("admin")||d.id===me.id)return;confirmBox("Xóa tài khoản này?",()=>{const u=byId("users",d.id);db.users=db.users.filter(x=>x!==u);log("Xóa tài khoản "+u.username);toast("Đã xóa");render()})},
+ pw:()=>formBox("Đổi mật khẩu",[["cur","Mật khẩu hiện tại","password"],["nw","Mật khẩu mới","password"]],{},v=>{if(!strong(v.nw))throw Error("Mật khẩu từ 8 ký tự, gồm chữ và số");
+  (async()=>{if(await hashPw(v.cur,me.salt)!==me.hash)return toast("Mật khẩu hiện tại không đúng",true);me.salt=uid();me.hash=await hashPw(v.nw,me.salt);log("Đổi mật khẩu");toast("Đã đổi mật khẩu")})().catch(e=>toast(e.message,true))}),
+ config:()=>{if(!is("admin"))return;formBox("Cấu hình",[["wTx","Hệ số thường xuyên"],["wGk","Hệ số giữa kỳ"],["wCk","Hệ số cuối kỳ"],["excellent","Ngưỡng Tốt"],["good","Ngưỡng Khá"],["pass","Ngưỡng Đạt"],["fail","Điểm sàn"],["minCount","Số môn tối thiểu đạt ngưỡng"],["week","Tuần học hiện tại"]],{week:16,...db.config},v=>{for(const k in v){v[k]=Number(v[k]);if(!(v[k]>0))throw Error("Mọi giá trị phải là số lớn hơn 0")}db.config=v;log("Sửa cấu hình hệ thống");toast("Đã lưu cấu hình")})},
+ addYear:()=>{if(!is("admin"))return;formBox("Thêm năm học",[["y","Năm học (vd 2027-2028)"]],{},v=>{const m=v.y.match(/^(20\d\d)-(20\d\d)$/);if(!m||+m[2]!==+m[1]+1)throw Error("Định dạng phải là 2027-2028");if(db.years.includes(v.y))throw Error("Năm học đã có");db.years.push(v.y);log("Thêm năm học "+v.y);toast("Đã thêm năm học")})},
+ backup:()=>{if(!is("admin"))return;log("Sao lưu dữ liệu");download(`ntcis-backup-${today()}.json`,new Blob([JSON.stringify(db)],{type:"application/json"}));toast("Đã tạo file sao lưu")},
+ reset:()=>{if(!is("admin"))return;confirmBox("Xóa toàn bộ thay đổi và nạp lại dữ liệu mẫu?",async()=>{db=await migrate(await seed());save();logout();toast("Đã đặt lại dữ liệu mẫu")},"Đặt lại")}
+};
+Object.assign(A,V2_ACTIONS);
+const strong=p=>p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p);
+function validBackup(d){return d&&(d.v===1||d.v===2)&&d.config&&["years","users","teachers","classes","students","assignments","timetable","journal","grades","curriculum","attendance","notices","exams","results","tasks","log","history",...(d.v===2?["weekly","books","ttWeeks"]:[])].every(k=>Array.isArray(d[k]))&&d.users.some(u=>u.role==="admin"&&u.active&&u.hash)
+ /* chặn id chứa ký tự có thể phá vỡ HTML */&&Object.values(d).filter(Array.isArray).flat().every(r=>!r||typeof r!=="object"||[r.id,r.studentId,r.classId,r.teacherId,r.examId,r.code].every(x=>x==null||/^[\p{L}\p{N} ._-]*$/u.test(x)))}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&A[b.dataset.act])return A[b.dataset.act](b.dataset);
+ const hit=e.target.closest("[data-hit]");if(hit){F.q=hit.dataset.q;F.grade="";F.classId="";go(hit.dataset.hit,true)}else if(!e.target.closest(".search")&&$("#gsr"))$("#gsr").innerHTML=""});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="q"){F.q=t.value;page=1;render()}
+ if(t.id==="gs"){const q=t.value.trim().toLowerCase(),out=[];
+  if(q){const add=(v,label,key,text)=>{if(allowed(v)&&out.length<12&&(label+" "+text).toLowerCase().includes(q))out.push(`<a data-hit="${v}" data-q="${esc(key)}"><b>${esc(label)}</b> <span class="mu">· ${esc(NAV.find(n=>n[0]===v)[2])}</span></a>`)};
+   myStudents().forEach(s=>add("students",s.name,s.code,s.code));
+   db.teachers.forEach(x=>add("teachers",x.name,x.code,x.code+" "+x.dept));
+   myClasses().forEach(c=>add("classes",c.name,c.name,c.room));
+   myNotices().forEach(n=>add("notices",n.title,n.title,n.body));
+   NAV.forEach(n=>add(n[0],n[2],"",""))}
+  $("#gsr").innerHTML=q?`<div class="drop">${out.join("")||'<a class="mu">Không tìm thấy</a>'}</div>`:""}});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
+ if(d.f){F[d.f]=t.value;if(d.f==="grade")F.classId="";page=1;render()}
+ else if(d.s){if(d.s==="date"&&(!t.value||t.value>today()))return toast("Ngày không hợp lệ",true);sel[d.s]=t.value;if(d.s==="mode")sel.key=null;page=1;render()}
+ else if(d.grade){const sid=d.sid,row={studentId:sid,subject:sel.sub};
+  if(!can("grades",row))return toast("Bạn không có quyền sửa điểm này",true);
+  const v=t.value===""?"":Number(t.value);let g=gradeOf(sid,sel.sub);
+  if(!t.validity.valid&&(v===""||v<0||v>10)){toast("Điểm phải từ 0 đến 10",true);t.value=g?.[d.grade]??"";return}
+  if(v!==""&&(v<0||v>10)){toast("Điểm phải từ 0 đến 10",true);t.value=g?.[d.grade]??"";return}
+  if(!g){g={id:uid(),year:F.year,sem:F.sem,studentId:sid,subject:sel.sub,tx1:"",tx2:"",tx3:"",gk:"",ck:""};db.grades.push(g)}
+  const before=g[d.grade]??"",nv=v===""?"":Math.round(v*10)/10;if(before===nv)return;
+  g[d.grade]=nv;t.value=nv;
+  const cid=byId("students",sid).classId;if(teacher()&&bookOf(cid,sel.sub).status!=="Đang nhập")setBook(cid,sel.sub,{status:"Đang nhập"});
+  db.history.unshift({at:new Date().toLocaleString("vi-VN"),user:me.username,ent:"grades",id:sid,by:`${me.name} (${roleLabel(me)})`,year:F.year,sem:F.sem,classId:cid,subject:sel.sub,field:d.grade,before,after:nv});
+  log(`Sửa điểm ${sel.sub} ${d.grade.toUpperCase()} của ${sname(sid)}: ${before===""?"trống":before} → ${nv===""?"trống":nv}`);
+  $("#av-"+sid).textContent=r1(avg(g))||"–";toast("Đã lưu điểm")}
+ else if(d.att){if(!can("attendance",{classId:sel.cid}))return;let r=db.attendance.find(a=>a.classId===sel.cid&&a.date===sel.date&&inTerm(a));
+  if(!r){r={id:uid(),year:F.year,sem:F.sem,date:sel.date,classId:sel.cid,marks:{}};db.attendance.push(r)}
+  if(t.value)r.marks[d.att]=t.value;else delete r.marks[d.att];log(`Điểm danh ${sname(d.att)} ${vd(sel.date)}: ${t.options[t.selectedIndex].text}`);toast("Đã lưu điểm danh")}
+ else if(d.res){const row={examId:d.ex,studentId:d.res};if(!can("results",row))return;const old=db.results.find(r=>r.examId===d.ex&&r.studentId===d.res),v=Number(t.value);
+  if(t.value!==""&&!(v>=0&&v<=10)){t.value=old?.score??"";return toast("Điểm phải từ 0 đến 10",true)}
+  db.results=db.results.filter(r=>r!==old);if(t.value!=="")db.results.push({id:uid(),...row,score:v});log(`Nhập điểm thi ${sname(d.res)}: ${t.value||"xóa"}`);toast("Đã lưu kết quả")}
+ else if(t.id==="restore"&&t.files[0]){if(!is("admin"))return;const rd=new FileReader();rd.onload=()=>{try{const data=JSON.parse(rd.result);if(!validBackup(data))throw 0;
+   confirmBox("Ghi đè toàn bộ dữ liệu hiện tại bằng file sao lưu?",async()=>{db=await migrate(data);save();log("Khôi phục dữ liệu từ file");logout();toast("Đã khôi phục. Hãy đăng nhập lại.")},"Khôi phục")}catch{toast("File sao lưu không hợp lệ",true)}t.value=""};rd.readAsText(t.files[0])}
+});
+addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(me&&v&&v!==view){if(allowed(v)){view=v;page=1;F.q="";render()}else{toast("Bạn không có quyền truy cập trang này",true);location.hash=view}}});
+addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){const next=JSON.parse(e.newValue);if(next.v!==2)return location.reload();db=next;if(me){me=byId("users",me.id);if(!me||!me.active)return logout("Tài khoản đã thay đổi");if(!$("#modal").innerHTML)render()}}});
+
+(async function start(){
+ document.documentElement.dataset.theme=ls.get(KEY+"-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ $("#root").innerHTML='<div class="spin" role="status" aria-label="Đang tải dữ liệu"></div>';
+ try{try{db=JSON.parse(ls.get(KEY))}catch{db=null}
+  if(db&&db.v===1){ls.set(KEY+"-backup-v1",JSON.stringify(db));db=await migrate(db);save()}
+  if(!db||db.v!==2){db=await migrate(await seed());save()}
+  let s=null;try{s=JSON.parse(sessionStorage.getItem(KEY+"-s"))}catch{}
+  if(s&&Date.now()-s.at<IDLE){me=db.users.find(u=>u.id===s.id&&u.active)||null;if(me){touch();view=location.hash.slice(1)||"dashboard"}}
+  render();
+ }catch(e){$("#root").innerHTML=`<div class="card" style="margin:40px auto;max-width:480px"><h2>Không khởi động được hệ thống</h2><p>${esc(e.message)}</p></div>`}
+})();
+</script>
+</body>
+</html>
